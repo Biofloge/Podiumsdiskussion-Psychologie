@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Podiumsdiskussion – Psychische Gesundheit &amp; Social Media (Diffkurs Bio 9/10)</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #131c31;
+      --bg-card-alt: #19243e;
+      --bg-input: #0f172a;
+      --border: #283552;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --r1: #10b981;
+      --r1-bg: rgba(16, 185, 129, 0.14);
+      --r2: #38bdf8;
+      --r2-bg: rgba(56, 189, 248, 0.14);
+      --r3: #f59e0b;
+      --r3-bg: rgba(245, 158, 11, 0.14);
+      --r4: #f43f5e;
+      --r4-bg: rgba(244, 63, 94, 0.14);
+      --mod: #a855f7;
+      --mod-bg: rgba(168, 85, 247, 0.14);
+
+      --accent: #38bdf8;
+      --radius: 14px;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.06), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.06), transparent 35%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .topbar-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid currentColor;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Hero / Debate Question Banner */
+    .question-banner {
+      background: linear-gradient(135deg, #16223b 0%, #11192d 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: 0 0 14px 0;
+    }
+
+    /* Form Controls */
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 12px 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* Role Selection Grid */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .role-option {
+      background: var(--bg-card-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      color: var(--text-main);
+      position: relative;
+    }
+
+    .role-option:hover {
+      transform: translateY(-1px);
+      border-color: #475569;
+    }
+
+    .role-option.selected {
+      border-color: var(--sel-color, var(--accent));
+      background: var(--sel-bg, rgba(56, 189, 248, 0.12));
+    }
+
+    .role-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .role-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .role-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Subrole Choice */
+    .subrole-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .subrole-card {
+      background: var(--bg-card-alt);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subrole-card.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Stimmungsbarometer Scale */
+    .vote-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .vote-btn {
+      background: var(--bg-card-alt);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .vote-btn.selected {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--accent);
+      color: #08101e;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 11px;
+      padding: 13px 22px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card-alt);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .btn-mini {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--accent);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #08101e;
+      border-color: var(--accent);
+    }
+
+    /* Bio Concept Chips */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px 0;
+    }
+
+    .bio-chip {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bio-chip:hover,
+    .bio-chip.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .chip-info-box {
+      background: var(--bg-input);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+    }
+
+    /* Argument List */
+    .arg-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .arg-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
+
+    .arg-item strong {
+      color: #ffffff;
+    }
+
+    /* Vault / Lock Box */
+    .vault-box {
+      background: linear-gradient(145deg, #162038, #101729);
+      border: 2px dashed #475569;
+      border-radius: var(--radius);
+      padding: 22px;
+      text-align: center;
+    }
+
+    .code-input-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto 8px auto;
+      max-width: 320px;
+    }
+
+    .code-input-row input {
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+    }
+
+    /* Theory Card (Upgraded for 9th Graders) */
+    .theory-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .theory-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .theory-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+    }
+
+    .signal-box {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.87rem;
+      margin: 8px 0;
+      color: #fde68a;
+    }
+
+    .starter-box {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 9px;
+      padding: 11px 13px;
+      font-size: 0.89rem;
+      margin: 10px 0;
+    }
+
+    .step-speech-list {
+      margin: 6px 0 0 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Bingo Grid */
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .bingo-cell {
+      background: var(--bg-card-alt);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .bingo-cell.checked {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    /* Moderator Timer */
+    .timer-display {
+      font-size: 3rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      padding: 12px;
+      background: var(--bg-input);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      margin: 8px 0 10px 0;
+      letter-spacing: 0.04em;
+    }
+
+    .timer-display.warning {
+      border-color: #f59e0b;
+      color: #fbbf24;
+    }
+
+    .timer-display.danger {
+      border-color: #f43f5e;
+      color: #fb7185;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    /* Question & Impulse Cards for Moderators */
+    .mod-q-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: opacity 0.15s ease;
+    }
+
+    .mod-q-card.done {
+      opacity: 0.52;
+      border-style: dashed;
+    }
+
+    .mod-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .target-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .mod-q-text {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 4px 0 8px 0;
+    }
+
+    .mod-q-hint {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .mod-q-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Participation Tracker */
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .part-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .part-card.quiet-alert {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3);
+    }
+
+    /* Moderator Radar Card */
+    .radar-item {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .radar-item.covered {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    /* Beamer Stage Mode */
+    .beamer-stage {
+      background: linear-gradient(160deg, #0d162a 0%, #09101f 100%);
+      border: 2px solid #334155;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+    }
+
+    .beamer-phase-pill {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid #a855f7;
+      color: #e9d5ff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .beamer-timer-big {
+      font-size: 4.2rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .beamer-timer-big.warning {
+      color: #fbbf24;
+    }
+
+    .beamer-timer-big.danger {
+      color: #fb7185;
+    }
+
+    .beamer-question-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 6px solid var(--accent);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+
+    .beamer-bingo-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .beamer-term-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: #162038;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+
+    .beamer-term-pill.active {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    /* Fullscreen Overlay (5th Chair Cheat Sheet & Code Projector) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #070c17;
+      padding: 22px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .overlay-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .error-msg {
+      color: #fb7185;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .filter-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .question-text {
+        font-size: 1rem;
+      }
+      .timer-display {
+        font-size: 2.4rem;
+      }
+      .beamer-timer-big {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar" id="mainTopbar">
+    <div class="topbar-brand">
+      <span class="brand-dot" id="brandDot"></span>
+      <span>Bio-Diff 9/10 · Podiumsdiskussion</span>
+    </div>
+    <div class="topbar-user hidden" id="topbarUser">
+      <span id="userNameBadge" style="font-weight:700; font-size:0.88rem;"></span>
+      <span class="badge" id="userRoleBadge"></span>
+      <button class="btn-ghost" id="btnSwitchSubrole" title="Rolle innerhalb der Gruppe / Moderation wechseln">Rolle tauschen</button>
+      <button class="btn-ghost" id="btnLogout" title="Abmelden / Zurück zur Auswahl">Abmelden</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="jsCheckBanner" style="background:rgba(245,158,11,0.16); border:2px solid #f59e0b; border-radius:12px; padding:14px 16px; margin-bottom:16px; color:#fde68a; font-size:0.9rem;">
+      <strong>⚠️ Vorschau-Modus ohne JavaScript erkannt:</strong> Diese Datei-Vorschau blockiert interaktive Skripte. Lade die Datei einfach bei <strong>GitHub Pages</strong> hoch oder öffne sie in <strong>Safari / Chrome</strong>.
+    </div>
+
+    <!-- DEBATE QUESTION BANNER -->
+    <section class="question-banner" id="globalQuestionBanner">
+      <div class="question-label">Leitfrage der Podiumsdiskussion</div>
+      <h1 class="question-text">„‚Am Arsch vorbei‘ statt Like-Jagd – sollten wir lernen, dass uns die Meinung anderer Menschen egal ist?“</h1>
+    </section>
+
+    <!-- ==================== VIEW 1: LOGIN & PRE-VOTE ==================== -->
+    <section id="viewLogin">
+      <div class="card">
+        <h2 class="card-title">1. Anmeldung &amp; Gruppenzuordnung</h2>
+        <p class="section-subtitle">Melde dich mit deinem Vornamen und der im Kurs eingeteilten Gruppe an.</p>
+
+        <div style="margin-bottom: 18px;">
+          <label class="field-label" for="inputName">Dein Vorname</label>
+          <input type="text" id="inputName" placeholder="z. B. Lukas, Hannah, Mia …" autocomplete="off" />
+        </div>
+
+        <label class="field-label">Deine Gruppe / Funktion wählen</label>
+        <div class="role-grid" id="roleGrid"></div>
+      </div>
+
+      <!-- Subrole Selection (for Groups 1-4) -->
+      <div class="card hidden" id="subroleSection">
+        <h2 class="card-title">2. Aufgabe innerhalb eurer Gruppe festlegen</h2>
+        <p class="section-subtitle">Sprecht euch kurz im Team ab: Eine Person vertritt euch fest vorne auf dem Podium, alle anderen bilden das Beraterteam.</p>
+        <div class="subrole-grid">
+          <div class="subrole-card" data-subrole="podium" id="optPodium">
+            <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">🎙️ Festes Podiumsmitglied</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">
+              Du sitzt vorne in der Diskussionsrunde. Du erhältst eure Kernthese, Leitbegriffe und Platz für dein 60-Sekunden-Statement.
+            </div>
+          </div>
+          <div class="subrole-card" data-subrole="advisor" id="optAdvisor">
+            <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">🧠 Beraterteam &amp; Freier 5. Stuhl</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">
+              Du unterstützt euer Podiumsmitglied, führst das Fachbegriffs-Bingo und schaltest in Runde 2 per Code verständliche <strong>Studien-Joker</strong> mit fertigem Redebeitrag für den 5. Gaststuhl frei.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Moderator Subrole Selection (NEW: 4-Moderator Team with Beamer Director!) -->
+      <div class="card hidden" id="modSubroleSection">
+        <h2 class="card-title">2. Aufgabe im Moderations-Team wählen</h2>
+        <p class="section-subtitle">Ihr könnt euch die Moderation aufteilen – z.&nbsp;B. 2–3 Personen für die Gesprächsführung und 1 Person für das iPad am Beamer.</p>
+        <div class="subrole-grid">
+          <div class="subrole-card" data-modsub="host" id="optModHost">
+            <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">🎙️ Gesprächsleitung (Moderation 1–3)</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">
+              Du erhältst gezielte Einstiegs- und Streitfragen für Runde 1 &amp; 2, direkte Fragen an jede einzelne Gruppe, einen Redezeit-Zähler und das Fachbegriffs-Radar mit Nachhak-Fragen.
+            </div>
+          </div>
+          <div class="subrole-card" data-modsub="beamer" id="optModBeamer">
+            <div style="font-weight:800; font-size:0.96rem; margin-bottom:4px;">📽️ Beamer-Regie (4. Moderator/in)</div>
+            <div style="font-size:0.83rem; color:var(--text-muted);">
+              Ideal, wenn du dein iPad über den Beamer spiegelst: Zeigt der Klasse groß und übersichtlich die aktuelle <strong>Phase</strong>, den <strong>Timer</strong>, die <strong>aktuelle Diskussionsfrage</strong>, den <strong>Tresor-Code</strong> und die <strong>genannten Fachbegriffe</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Vote Stimmungsbarometer -->
+      <div class="card" id="preVoteSection">
+        <h2 class="card-title">3. Dein persönliches Einstiegs-Votum (vor der Debatte)</h2>
+        <p class="section-subtitle">Wie denkst du <strong>jetzt gerade</strong> – unabhängig von deiner zugelosten Rolle – über die Leitfrage?</p>
+        <div class="vote-grid" id="preVoteGrid"></div>
+      </div>
+
+      <div id="loginError" class="error-msg hidden" style="margin-bottom:12px;"></div>
+      <button class="btn-primary" id="btnStartApp">Arbeitsbereich öffnen &rarr;</button>
+    </section>
+
+    <!-- ==================== VIEW 2: PODIUM MEMBER ==================== -->
+    <section id="viewPodium" class="hidden">
+      <div class="card" id="podiumHeroCard">
+        <div class="role-tag" id="podiumRoleTag"></div>
+        <h2 class="card-title" id="podiumRoleTitle" style="font-size:1.2rem;"></h2>
+        <div style="background:var(--bg-input); border-radius:10px; padding:12px 14px; border-left:4px solid var(--accent); margin-bottom:14px;">
+          <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); font-weight:700;">Eure Kernthese</div>
+          <div id="podiumCoreThesis" style="font-weight:700; font-size:1rem; margin-top:2px;"></div>
+        </div>
+
+        <label class="field-label">Biologische Schlüsselbegriffe (antippen für Kurz-Erklärung)</label>
+        <div class="chip-wrap" id="podiumChips"></div>
+        <div class="chip-info-box hidden" id="podiumChipInfo"></div>
+
+        <label class="field-label" style="margin-top:8px;">Eure wichtigsten Argumente für die Runde</label>
+        <ul class="arg-list" id="podiumArgList"></ul>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <h3 class="card-title" style="margin:0;">⏱️ Mein 60-Sekunden-Eingangsstatement &amp; Konter</h3>
+          <button class="btn-secondary" id="btnPodiumPracticeTimer">60s-Probe-Timer starten</button>
+        </div>
+        <p class="section-subtitle">Notiere dir hier nur 3–4 kurze Stichpunkte (keine langen Sätze), damit du vorne frei sprechen kannst.</p>
+        <textarea id="podiumNotes" placeholder="1. Einstieg / Kernthese: ...&#10;2. Biologischer Beleg (Botenstoff / Modell): ...&#10;3. Konter auf die Gegenseite: ..."></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn-secondary" style="flex:1; justify-content:center;" id="btnGoConclusionFromPodium">🏁 Zum Stundenende: Abschluss-Votum &amp; Ergebnissicherung</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ADVISOR TEAM ==================== -->
+    <section id="viewAdvisor" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="advTabBase">1. Gruppen-Basis &amp; Notizen</button>
+        <button class="tab-btn" data-tab="advTabVault">2. 🔒 Runde-2-Tresor (Studien-Joker)</button>
+        <button class="tab-btn" data-tab="advTabBingo">3. 🎯 Fachbegriffs-Bingo (<span id="bingoCountBadge">0/8</span>)</button>
+        <button class="tab-btn" data-tab="advTabWrap">4. 🏁 Abschluss &amp; Sicherung</button>
+      </div>
+
+      <!-- Tab 1: Basis -->
+      <div id="advTabBase" class="adv-tab-panel">
+        <div class="card">
+          <div class="role-tag" id="advRoleTag"></div>
+          <h2 class="card-title" id="advRoleTitle"></h2>
+          <p style="font-weight:700; margin:6px 0 12px 0;" id="advCoreThesis"></p>
+
+          <label class="field-label">Biologische Schlüsselbegriffe (antippen für Kurz-Erklärung)</label>
+          <div class="chip-wrap" id="advChips"></div>
+          <div class="chip-info-box hidden" id="advChipInfo"></div>
+
+          <label class="field-label">Basis-Argumente eures Podiumsmitglieds</label>
+          <ul class="arg-list" id="advArgList"></ul>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">📝 Berater-Notizen für die Vorbereitungsphase</h3>
+          <p class="section-subtitle">Hilf eurem Podiumsmitglied beim 60-Sekunden-Einstieg und sammle mögliche Gegenfragen an die anderen Teams.</p>
+          <textarea id="advisorNotes" placeholder="Stichpunkte für unser Podiumsmitglied oder Fragen an die anderen Gruppen ..."></textarea>
+        </div>
+      </div>
+
+      <!-- Tab 2: Code Vault & Theory Cards -->
+      <div id="advTabVault" class="adv-tab-panel hidden">
+        <div id="vaultLockedView" class="vault-box">
+          <div style="font-size:2.2rem; margin-bottom:6px;">🔐</div>
+          <h3 style="margin:0 0 6px 0; font-size:1.15rem;">Exklusive Studien-Joker für Runde 2</h3>
+          <p style="color:var(--text-muted); font-size:0.9rem; max-width:540px; margin:0 auto;">
+            Nach den Eingangsstatements (Runde 1) ruft die Moderation eine <strong>2-minütige Strategie-Auszeit</strong> aus und nennt den <strong>4-stelligen Code</strong>. Damit schaltet ihr eure Studien-Joker inklusive <strong>Einsatz-Signal und fertigem 3-Schritt-Redebeitrag</strong> für den <strong>freien 5. Gaststuhl</strong> frei!
+          </p>
+          <div class="code-input-row">
+            <input type="text" id="inputVaultCode" maxlength="4" inputmode="numeric" placeholder="••••" />
+            <button class="btn-primary" style="width:auto; padding:0 18px;" id="btnUnlockVault">Öffnen</button>
+          </div>
+          <div id="vaultError" class="error-msg hidden">Falscher Code. Frag die Moderation nach dem aktuellen Freischaltcode!</div>
+        </div>
+
+        <div id="vaultUnlockedView" class="hidden">
+          <div class="card" style="border-left:4px solid #10b981;">
+            <h3 class="card-title" style="color:#6ee7b7;">🔓 Studien-Joker freigeschaltet!</h3>
+            <p class="section-subtitle" style="margin-bottom:0;">
+              Achte auf das gelbe <strong>Einsatz-Signal</strong>: Sobald auf dem Podium so ein Argument fällt, gehst du auf den <strong>freien 5. Stuhl</strong> und nutzt den <strong>3-Schritt-Redebeitrag</strong>!
+            </p>
+          </div>
+          <div id="advisorTheoryContainer"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Bingo -->
+      <div id="advTabBingo" class="adv-tab-panel hidden">
+        <div class="card">
+          <h3 class="card-title">🎯 Live-Fachbegriffs-Check während der Debatte</h3>
+          <p class="section-subtitle">Tippe jeden Fachbegriff an, sobald er auf dem Podium (oder auf dem 5. Stuhl) <strong>fachlich korrekt</strong> verwendet wurde.</p>
+          <div class="bingo-grid" id="bingoGrid"></div>
+          <div id="bingoCompleteBanner" class="hidden" style="margin-top:14px; background:rgba(16,185,129,0.16); border:1px solid #10b981; border-radius:10px; padding:12px; font-weight:700; color:#6ee7b7; text-align:center;">
+            🎉 Stark! Alle 8 zentralen Fachbegriffe wurden in der Debatte eingesetzt!
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Wrap-up -->
+      <div id="advTabWrap" class="adv-tab-panel hidden">
+        <div id="advisorConclusionSlot"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4A: MODERATOR HOST COCKPIT ==================== -->
+    <section id="viewModerator" class="hidden">
+      <div class="two-col">
+        <!-- Timer Card -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <h2 class="card-title" style="margin:0;">⏱️ Moderations-Timer</h2>
+            <button class="btn-mini" id="btnSwitchToBeamerFromHost" style="border-color:#a855f7; color:#e9d5ff;">📽️ Zur Beamer-Regie</button>
+          </div>
+          <div class="timer-display" id="modTimerDisplay">01:00</div>
+          <div class="preset-row">
+            <button class="btn-secondary" data-sec="600">10:00 Vorb.</button>
+            <button class="btn-secondary" data-sec="60">01:00 Statem.</button>
+            <button class="btn-secondary" data-sec="120">02:00 Auszeit</button>
+            <button class="btn-secondary" data-sec="600">10:00 Debatte</button>
+            <button class="btn-secondary" data-sec="45">00:45 Gast</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" id="btnTimerToggle" style="flex:2;">▶ Start</button>
+            <button class="btn-secondary" id="btnTimerReset" style="flex:1; justify-content:center;">↺ Reset</button>
+          </div>
+        </div>
+
+        <!-- Participation Tracker ("Alle im Spiel halten") + Tresor Code -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <h2 class="card-title" style="margin:0;">⚖️ Redezeit-Check (Alle im Spiel?)</h2>
+            <button class="btn-mini" id="btnShowCodeOverlay" style="border-color:#a855f7; color:#e9d5ff;">🔐 Code 4812 groß</button>
+          </div>
+          <p class="section-subtitle" style="margin-bottom:10px;">Tippe <strong>+1</strong> bei jeder Wortmeldung. Wer orange leuchtet, hatte lange kein Wort!</p>
+          <div class="part-grid" id="participationGrid"></div>
+        </div>
+      </div>
+
+      <!-- Moderator Navigation Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-modtab="modTabR1">1. Runde 1: Start &amp; Einstiegsfragen</button>
+        <button class="tab-btn" data-modtab="modTabR2">2. ⚡ Runde 2: Streitfragen &amp; Alltag</button>
+        <button class="tab-btn" data-modtab="modTabRadar">3. 🎯 Fachbegriffs-Radar (<span id="modRadarBadge">0/8</span>)</button>
+        <button class="tab-btn" data-modtab="modTabStudies">4. 📚 Alle 5 Studien-Joker</button>
+        <button class="tab-btn" data-modtab="modTabWrap">5. 🏁 Sicherung</button>
+      </div>
+
+      <!-- Tab 1: Runde 1 -->
+      <div id="modTabR1" class="mod-tab-panel">
+        <div class="card">
+          <h3 class="card-title">🎬 Runde 1: Eröffnung &amp; direkte Einstiegsfragen</h3>
+          <p class="section-subtitle">
+            Nach den 60-Sekunden-Statements stellt ihr direkt diese <strong>gezielten Einstiegsfragen</strong> an die einzelnen Gruppen, damit sofort ein echtes Gespräch entsteht und niemand nur abliest.
+          </p>
+          <div id="modR1List"></div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Runde 2 -->
+      <div id="modTabR2" class="mod-tab-panel hidden">
+        <div class="card">
+          <h3 class="card-title">⚡ Runde 2: Alltagsprobleme, Streitfragen &amp; Freier 5. Stuhl</h3>
+          <p class="section-subtitle">
+            Ruft zuerst die <strong>2-Minuten-Auszeit (Code: 4812)</strong> aus. Danach lenkt ihr die Diskussion mit diesen konkreten Alltags- und Konfliktfragen (inkl. rüder Umgangston, Chats &amp; Freundschaften).
+          </p>
+          <div id="modR2List"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Fachbegriffs-Radar -->
+      <div id="modTabRadar" class="mod-tab-panel hidden">
+        <div class="card">
+          <h3 class="card-title">🎯 Live-Fachbegriffs-Radar &amp; Nachhak-Fragen</h3>
+          <p class="section-subtitle">
+            Hakt Begriffe ab, die schon erklärt wurden. Bei allen <strong>offenen Begriffen</strong> steht direkt die passende <strong>Nachhak-Frage</strong>, mit der ihr den Begriff ins Gespräch holt!
+          </p>
+          <div id="modRadarList"></div>
+        </div>
+      </div>
+
+      <!-- Tab 4: All 5 Studies -->
+      <div id="modTabStudies" class="mod-tab-panel hidden">
+        <div class="card">
+          <h3 class="card-title">📚 Übersicht aller 5 wissenschaftlichen Studien-Joker</h3>
+          <p class="section-subtitle">Diese Karten schalten die Beraterteams in Runde 2 mit dem Code <strong>4812</strong> frei.</p>
+          <div id="modAllStudiesList"></div>
+        </div>
+      </div>
+
+      <!-- Tab 5: Wrap-up -->
+      <div id="modTabWrap" class="mod-tab-panel hidden">
+        <div id="modConclusionSlot"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4B: BEAMER DIRECTOR (4th Moderator on Projector) ==================== -->
+    <section id="viewBeamer" class="hidden">
+      <!-- Main Beamer Projection Stage -->
+      <div class="beamer-stage" id="beamerStageCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <span class="beamer-phase-pill" id="beamerActivePhasePill">Phase 1 · Vorbereitung</span>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
+              Leitfrage: <em>„‚Am Arsch vorbei‘ statt Like-Jagd – sollten wir lernen, dass uns die Meinung anderer egal ist?“</em>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="beamer-timer-big" id="beamerTimerDisplay">10:00</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.08em;">Restzeit</div>
+          </div>
+        </div>
+
+        <!-- Central Dynamic Content on Beamer -->
+        <div class="beamer-question-box" id="beamerStageContent">
+          <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); font-weight:800; margin-bottom:6px;" id="beamerStageTag">
+            Aktueller Arbeitsauftrag
+          </div>
+          <div style="font-size:1.38rem; font-weight:800; line-height:1.4; color:#ffffff;" id="beamerStageHeadline">
+            Bereitet in euren Teams das 60-Sekunden-Eingangsstatement vor!
+          </div>
+          <div style="font-size:1.02rem; color:#cbd5e1; margin-top:8px;" id="beamerStageSubtext">
+            Podiumsmitglied: 3–4 Stichpunkte notieren · Beraterteam: Gegenfragen an die anderen Gruppen sammeln.
+          </div>
+        </div>
+
+        <!-- Live Biological Concepts Tracker on Beamer -->
+        <div style="border-top:1px solid #283552; padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); font-weight:800;">
+              🧬 Fachbegriffs-Check der Debatte (antippen zum Abhaken):
+            </span>
+            <span style="font-size:0.82rem; font-weight:800; color:#6ee7b7;" id="beamerBingoCounter">0 / 8 Begriffe eingebaut</span>
+          </div>
+          <div class="beamer-bingo-bar" id="beamerBingoBar"></div>
+        </div>
+      </div>
+
+      <!-- Toggle Controls Button -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <button class="btn-secondary" id="btnToggleBeamerControls">🎛️ Regie-Steuerung ausblenden (Reine Beamer-Ansicht)</button>
+        <button class="btn-secondary" id="btnSwitchToHostFromBeamer">🎙️ Zur Gesprächsleitungs-Ansicht</button>
+      </div>
+
+      <!-- Beamer Control Deck (Hideable during projection) -->
+      <div id="beamerControlDeck">
+        <div class="two-col">
+          <!-- Timer & Phases -->
+          <div class="card">
+            <h3 class="card-title">1. Phase &amp; Timer auf Beamer schalten</h3>
+            <div style="display:grid; gap:8px; margin-bottom:12px;" id="beamerPhaseButtons"></div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-primary" id="btnBeamerTimerToggle" style="flex:2;">▶ Timer Start</button>
+              <button class="btn-secondary" id="btnBeamerTimerReset" style="flex:1; justify-content:center;">↺ Reset</button>
+            </div>
+          </div>
+
+          <!-- Quick Special Screens -->
+          <div class="card">
+            <h3 class="card-title">2. Sonder-Einblendungen</h3>
+            <p class="section-subtitle">Mit einem Tipp groß auf dem Beamer anzeigen:</p>
+            <div style="display:grid; gap:8px;">
+              <button class="btn-secondary" id="btnBeamerShowCode">🔐 Tresor-Code „4812“ &amp; 5. Gaststuhl einblenden</button>
+              <button class="btn-secondary" id="btnBeamerShowSummary">⚖️ Ergebnissicherung „Selektive Gelassenheit“ einblenden</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Selector for Beamer -->
+        <div class="card">
+          <h3 class="card-title">3. Aktuelle Diskussionsfrage auf den Beamer legen</h3>
+          <p class="section-subtitle">Tippe eine Frage an, sobald die Moderation sie stellt – dann sehen alle im Raum genau, worüber gerade diskutiert wird:</p>
+          <div id="beamerQuestionPicker" style="display:grid; gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHARED CONCLUSION TEMPLATE ==================== -->
+    <section id="viewStandaloneConclusion" class="hidden">
+      <button class="btn-secondary" id="btnBackToRole" style="margin-bottom:14px;">&larr; Zurück zu meiner Rollenkarte</button>
+      <div id="standaloneConclusionSlot"></div>
+    </section>
+  </main>
+
+  <!-- FULLSCREEN OVERLAY: 5TH CHAIR CHEAT SHEET -->
+  <div id="cheatSheetOverlay" class="overlay hidden">
+    <div class="overlay-inner">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+        <span class="badge" style="color:#10b981; border-color:#10b981;">🪑 Freier 5. Gaststuhl · Spickzettel</span>
+        <button class="btn-ghost" id="btnCloseCheatSheet">✕ Schließen</button>
+      </div>
+      <div class="card" style="border-left:5px solid #10b981;">
+        <div class="theory-badge" id="csBadge"></div>
+        <h2 id="csTitle" style="font-size:1.35rem; margin:4px 0 12px 0;"></h2>
+        <p id="csFinding" style="font-size:1rem; line-height:1.55;"></p>
+        <div class="starter-box" style="font-size:0.98rem;">
+          <strong>🗣️ Dein 3-Schritt-Redebeitrag vorne auf dem 5. Stuhl:</strong>
+          <ol class="step-speech-list" id="csStepsList"></ol>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:0.8rem; text-transform:uppercase; color:var(--text-muted); font-weight:700;">Deine eigenen Stichpunkte:</div>
+          <div id="csUserNotes" style="background:var(--bg-input); padding:12px 14px; border-radius:10px; margin-top:6px; font-size:1rem; white-space:pre-wrap;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="overlay-inner" style="margin-top:16px;">
+      <button class="btn-primary" id="btnCloseCheatSheetBottom">Zurück ins Beraterteam</button>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN OVERLAY: CODE PROJECTOR FOR MODERATOR -->
+  <div id="codeOverlay" class="overlay hidden" style="justify-content:center; text-align:center;">
+    <div class="overlay-inner">
+      <div style="font-size:1rem; text-transform:uppercase; letter-spacing:0.12em; color:#c084fc; font-weight:800; margin-bottom:10px;">
+        Runde-2-Auszeit · Studien-Tresor
+      </div>
+      <h2 style="font-size:1.6rem; margin:0 0 18px 0;">Freischaltcode für alle Beraterteams:</h2>
+      <div style="font-size:5.2rem; font-weight:900; letter-spacing:0.25em; background:#131c31; border:3px solid #a855f7; border-radius:20px; padding:24px 16px; color:#ffffff; margin-bottom:22px;">
+        4812
+      </div>
+      <p style="color:var(--text-muted); font-size:1.05rem; max-width:520px; margin:0 auto 24px auto;">
+        Öffnet in eurer App den Tab <strong>„Runde-2-Tresor“</strong>, gebt den Code ein und bereitet euren 3-Schritt-Beitrag für den <strong>freien 5. Gaststuhl</strong> vor!
+      </p>
+      <button class="btn-primary" style="max-width:300px; margin:0 auto;" id="btnCloseCodeOverlay">Anzeige schließen</button>
+    </div>
+  </div>
+
+  <script>
+    const _jsBanner = document.getElementById("jsCheckBanner");
+    if (_jsBanner) _jsBanner.remove();
+
+    /* ==================== DATA DEFINITIONS ==================== */
+    const UNLOCK_CODE = "4812";
+
+    const ROLES = [
+      {
+        id: "r1",
+        tag: "Gruppe 1 · Pro Abgrenzung",
+        name: "Team „Selbstschutz & Stressbremse“",
+        shortName: "Gr. 1 · Selbstschutz",
+        color: "#10b981",
+        bg: "rgba(16, 185, 129, 0.14)",
+        shortDesc: "Fokus: Soziale Ablehnung als Stressor (ACC, Cortisol) & Abgrenzung als Ventil.",
+        thesis: "Wer sein Selbstwertgefühl von Likes und fremden Urteilen abhängig macht, gerät in chronischen Stress – innere Abgrenzung ist gesunder Selbstschutz.",
+        concepts: ["ACC (Sozialer Schmerz)", "Cortisol", "Vulnerabilitäts-Stress-Modell", "Serotonin"],
+        arguments: [
+          "<strong>Biologisches Alarmsystem:</strong> Soziale Ablehnung aktiviert im Gehirn den <em>anterioren cingulären Kortex (ACC)</em> wie körperlicher Schmerz und lässt den <em>Cortisolspiegel</em> steigen.",
+          "<strong>Ventil im Stressfass:</strong> Im <em>Vulnerabilitäts-Stress-Modell</em> drosselt eine ‚Am-Arsch-vorbei‘-Haltung den Wasserzulauf (sozialer Druck), bevor das Fass überläuft.",
+          "<strong>Schutz der Serotonin-Bildung:</strong> Weniger Dauer-Cortisol verhindert, dass die Aminosäure Tryptophan in der Leber abgebaut wird und im Gehirn zu wenig <em>Serotonin</em> entsteht."
+        ],
+        theoryIds: ["spotlight", "reappraisal"]
+      },
+      {
+        id: "r2",
+        tag: "Gruppe 2 · Contra Gleichgültigkeit",
+        name: "Team „Soziales Wesen & Bindung“",
+        shortName: "Gr. 2 · Bindung",
+        color: "#38bdf8",
+        bg: "rgba(56, 189, 248, 0.14)",
+        shortDesc: "Fokus: Zugehörigkeit, Oxytocin als Cortisol-Bremse & Kohärenzgefühl.",
+        thesis: "Menschen sind biologisch auf echte Zugehörigkeit programmiert – wer sich die Meinung anderer komplett abgewöhnt, schneidet sich von seinen wichtigsten Gesundheitsressourcen ab.",
+        concepts: ["Oxytocin", "Social Buffering", "Salutogenese", "Kohärenzgefühl"],
+        arguments: [
+          "<strong>Oxytocin als natürliche Stressbremse:</strong> Verlässliche Beziehungen schütten <em>Oxytocin</em> aus, das die Stressachse und den <em>Cortisolspiegel</em> messbar dämpft (<em>Social Buffering</em>).",
+          "<strong>Widerstandsressource im Salutogenese-Modell:</strong> Echte Rückmeldungen von Freundinnen und Freunden stärken das <em>Kohärenzgefühl</em> (vor allem Verstehbarkeit und Sinnhaftigkeit).",
+          "<strong>Gefahr der Isolation:</strong> Wer so tut, als sei ihm alles egal, verliert gegenseitige Verantwortung und rutscht leichter in chronische Einsamkeit."
+        ],
+        theoryIds: ["sociometer", "stillface"]
+      },
+      {
+        id: "r3",
+        tag: "Gruppe 3 · Medien- & Glücks-Check",
+        name: "Team „Glücks- & Medien-Check“",
+        shortName: "Gr. 3 · Medien/Glück",
+        color: "#f59e0b",
+        bg: "rgba(245, 158, 11, 0.14)",
+        shortDesc: "Fokus: Hedonisches (Dopamin) vs. eudämonisches Glück (Serotonin/Oxytocin) & Soll-Ist-Schere.",
+        thesis: "Sowohl die Jagd nach Instagram-Likes als auch radikale Gleichgültigkeit verfehlen das, was Menschen langfristig zufrieden macht.",
+        concepts: ["Hedonisches Glück (Dopamin)", "Eudämonisches Glück (Serotonin/Oxytocin)", "Soll-Ist-Schere", "Highlight-Reel-Effekt"],
+        arguments: [
+          "<strong>Dopamin-Falle Social Media:</strong> Likes liefern nur kurzfristiges <em>hedonisches Glück</em> (schneller <em>Dopamin</em>-Kick mit hoher Gewöhnung), stillen aber nicht das Bedürfnis nach echter Nähe.",
+          "<strong>Verzerrte Soll-Ist-Schere:</strong> Der <em>Highlight-Reel-Effekt</em> schraubt den inneren Soll-Wert künstlich hoch – man fühlt sich einsam, obwohl sich an realen Kontakten nichts geändert hat.",
+          "<strong>Eudämonisches Glück braucht Resonanz:</strong> Tiefe Zufriedenheit über <em>Serotonin</em> und <em>Oxytocin</em> entsteht erst durch echte Gespräche, nicht durch Gleichgültigkeit."
+        ],
+        theoryIds: ["prosocial"]
+      },
+      {
+        id: "r4",
+        tag: "Gruppe 4 · Coolness & Körpersprache",
+        name: "Team „Nonchalant & Körpersprache“",
+        shortName: "Gr. 4 · Nonchalant",
+        color: "#f43f5e",
+        bg: "rgba(244, 63, 94, 0.14)",
+        shortDesc: "Fokus: Nonchalant-Trend, Expressive Suppression, Embodied Cognition & versteckter Stress.",
+        thesis: "Immer cool zu wirken (Nonchalant-Trend / Pokerface) sieht nach Stärke aus, erzeugt innen aber oft genau den Stress, den man vermeiden will.",
+        concepts: ["Embodied Cognition", "Expressive Suppression", "Facial Feedback", "Cortisol"],
+        arguments: [
+          "<strong>Pokerface kostet Energie:</strong> Das bewusste Einfrieren von Gefühlen (<em>Expressive Suppression</em>) strengt den präfrontalen Kortex an, beruhigt die <em>Amygdala</em> aber nicht – innen steigt <em>Cortisol</em> weiter an.",
+          "<strong>Embodied Cognition / Facial Feedback:</strong> Eine dauerhaft ausdruckslose Mimik oder schlaffe ‚Mir-doch-egal‘-Haltung meldet dem Gehirn Rückzug statt Lebensfreude zurück.",
+          "<strong>Fehlende Bindungssignale:</strong> Wenn sich alle hinter einer coolen Maske verstecken, entstehen kein Vertrauen und keine <em>Oxytocin</em>-Ausschüttung."
+        ],
+        theoryIds: ["stillface"]
+      },
+      {
+        id: "mod",
+        tag: "Moderations-Team (1–4)",
+        name: "Moderation & Beamer-Regie",
+        shortName: "Moderation",
+        color: "#a855f7",
+        bg: "rgba(168, 85, 247, 0.14)",
+        shortDesc: "Steuert Fragen für Runde 1 & 2, Redezeit-Check, Fachbegriffs-Radar und Beamer-Ansicht.",
+        isModerator: true
+      }
+    ];
+
+    const CONCEPT_GLOSSARY = {
+      "ACC (Sozialer Schmerz)": "Anteriorer cingulärer Kortex: Hirnregion, die sowohl bei körperlichem Schmerz als auch bei sozialer Ausgrenzung (z. B. im Cyberball-Experiment) aktiv wird.",
+      "Cortisol": "Zentrales Stresshormon der Nebennierenrinde. Chronisch erhöhtes Cortisol baut in der Leber Tryptophan ab und bremst dadurch die Serotonin-Bildung.",
+      "Vulnerabilitäts-Stress-Modell": "Erklärmodell (Stressfass): Individuelle Verletzlichkeit (Fassgröße) + Stressoren (Wasserzulauf) vs. Schutzfaktoren/Bewältigung (Ventile).",
+      "Serotonin": "Neurotransmitter für innere Ruhe, Ausgeglichenheit und langfristige Zufriedenheit (eudämonisches Glück). Mangel begünstigt Depressionen.",
+      "Oxytocin": "Bindungs- und Vertrauenshormon. Wird bei echter sozialer Nähe ausgeschüttet und dämpft als direkter Gegenspieler die Cortisol-Ausschüttung.",
+      "Social Buffering": "Biologischer Schutzeffekt: Die Anwesenheit oder Unterstützung einer vertrauten Person senkt die körperliche Stressreaktion (Cortisol) deutlich ab.",
+      "Salutogenese": "Modell von Aaron Antonovsky: Fragt nicht nur, was krank macht, sondern welche Widerstandsressourcen und welches Kohärenzgefühl uns gesund halten.",
+      "Kohärenzgefühl": "Kern der Salutogenese aus drei Teilen: Verstehbarkeit (Durchblick), Handhabbarkeit (Selbstwirksamkeit) und Sinnhaftigkeit (Wofür lohnt es sich?).",
+      "Hedonisches Glück (Dopamin)": "Kurzfristiger Lust- und Belohnungskick (z. B. durch Likes oder Snacks), gesteuert über Dopamin – führt schnell zu Gewöhnung.",
+      "Eudämonisches Glück (Serotonin/Oxytocin)": "Langfristige, tiefe Zufriedenheit durch Sinn, Selbstwirksamkeit und verlässliche Bindungen – getragen von Serotonin und Oxytocin.",
+      "Soll-Ist-Schere": "Unterschied zwischen dem erwünschten Maß an sozialen Kontakten (Soll) und den realen Beziehungen (Ist). Einsamkeit entsteht, wenn die Schere aufgeht.",
+      "Highlight-Reel-Effekt": "Wahrnehmungsverzerrung in sozialen Medien: Man vergleicht den eigenen ungeschminkten Alltag mit den kuratierten Best-of-Momenten anderer.",
+      "Embodied Cognition": "Wechselwirkung zwischen Körper und Psyche: Mimik, Körperhaltung und Muskelspannung beeinflussen über Rückkopplung (Facial Feedback) unsere Gefühle.",
+      "Expressive Suppression": "Aktives Unterdrücken von Mimik und Gefühlsausdruck (‚Pokerface‘). Äußerlich ruhig, innerlich aber erhöhter Sympathikus- und Cortisol-Stress.",
+      "Facial Feedback": "Rückmeldung der Gesichtsmuskulatur an das limbische System im Gehirn: Ein echtes Lächeln unterstützt positive Stimmung, starrer Ausdruck dämpft sie."
+    };
+
+    /* UPGRADED 9TH-GRADE FRIENDLY THEORY CARDS WITH TRIGGER SIGNAL & 3-STEP SPEECH */
+    const THEORY_CARDS = {
+      spotlight: {
+        id: "spotlight",
+        roleLabel: "Joker für Gruppe 1 · Selbstschutz & Stressbremse",
+        color: "#10b981",
+        title: "Studie 1: Der Spotlight-Effekt (Gilovich et al.)",
+        finding: "In einem Versuch mussten Studierende ein richtig peinliches T-Shirt anziehen und in einen vollen Kursraum gehen. Sie dachten danach, etwa <strong>50 %</strong> der Leute hätten das Shirt bemerkt – tatsächlich waren es nur <strong>23 %</strong>. Wir glauben also oft, wir stünden im Scheinwerferlicht, obwohl andere vor allem mit sich selbst beschäftigt sind.",
+        bioLink: "Man braucht gar keine eiskalte ‚Mir-doch-egal‘-Mauer gegen alle Menschen. Allein zu wissen, dass andere unsere kleinen Fehler kaum bemerken, stoppt den sozialen Alarm im Gehirn und senkt das Stresshormon <strong>Cortisol</strong>.",
+        signal: "Geh auf den 5. Stuhl, sobald jemand sagt: „Man hat ständig Angst, sich in der Schule oder auf Insta zu blamieren / Minus-Aura zu kassieren!“",
+        steps: [
+          "<strong>Anknüpfen:</strong> „Ich möchte kurz auf die Angst vor Blamagen und ‚Minus-Aura‘ eingehen…“",
+          "<strong>Studie erklären:</strong> „Im sogenannten Spotlight-Experiment dachten Leute mit einem peinlichen T-Shirt, die Hälfte im Raum hätte es gesehen – in Wahrheit war es nicht einmal ein Viertel.“",
+          "<strong>Bio-Link & Frage:</strong> „Biologisch heißt das: Ein Großteil unseres <strong>Cortisol</strong>-Stresses entsteht nur in unserem eigenen Kopf. Brauchen wir dann wirklich eine eiskalte Mauer – oder reicht oft ein Realitätscheck?“"
+        ]
+      },
+      reappraisal: {
+        id: "reappraisal",
+        roleLabel: "Joker für Gruppe 1 · Selbstschutz & Stressbremse",
+        color: "#10b981",
+        title: "Studie 2: Gedankliche Neubewertung / Reappraisal (James Gross)",
+        finding: "Der Psychologe James Gross hat zwei Wege verglichen, mit Ärger oder Beleidigungen umzugehen: Wer seine Gefühle nur äußerlich einfriert (Pokerface), bleibt innerlich total unter Strom. Wer sich aber innerlich einen neuen Gedanken zurechtlegt (z. B. <em>‚Der andere hat gerade selbst ein Problem, das hat nichts mit mir zu tun‘</em>), beruhigt sein Gehirn wirklich.",
+        bioLink: "Das bewusste Umdenken (<em>Reappraisal</em>) beruhigt das Angstzentrum (<strong>Amygdala</strong>) und senkt das Stresshormon <strong>Cortisol</strong> – ohne dass man gegenüber Freunden gefühlskalt werden muss.",
+        signal: "Geh auf den 5. Stuhl, sobald darüber gestritten wird, wie man mit Beleidigungen, Lästereien oder passiver Aggressivität umgeht!",
+        steps: [
+          "<strong>Anknüpfen:</strong> „Zu der Frage, wie man auf Beleidigungen oder blöde Sprüche im Chat reagiert, gibt es eine spannende Studie von James Gross…“",
+          "<strong>Studie erklären:</strong> „Er hat gezeigt: Nur ein Pokerface aufzusetzen bringt wenig. Wenn man die Situation aber im Kopf neu bewertet – also denkt ‚Das sagt mehr über ihn als über mich‘ –, sinkt der Stress tatsächlich.“",
+          "<strong>Bio-Link & Frage:</strong> „Dadurch wird die <strong>Amygdala</strong> ruhiger und es wird weniger <strong>Cortisol</strong> ausgeschüttet. Wäre so ein ‚innerer Filter‘ nicht viel schlauer als totale Gleichgültigkeit?“"
+        ]
+      },
+      sociometer: {
+        id: "sociometer",
+        roleLabel: "Joker für Gruppe 2 · Soziales Wesen & Bindung",
+        color: "#38bdf8",
+        title: "Studie 3: Die Soziometer-Theorie (Mark Leary)",
+        finding: "Nach der Soziometer-Theorie funktioniert unser Selbstwertgefühl wie eine <strong>Tankanzeige im Auto</strong>: Sie misst ständig, ob wir in unserer Freundesgruppe sicher dazugehören. Droht Ausgrenzung, blinkt die Warnlampe (Scham, Unruhe, Bauchschmerzen), damit wir uns um unsere Beziehungen kümmern.",
+        bioLink: "Der Wunsch nach Anerkennung ist keine Schwäche, sondern ein biologisches Warnsystem. Wer diese Tankanzeige mit <em>‚Am Arsch vorbei‘</em> einfach abklemmt, merkt nicht mehr, wenn echte Freundschaften kaputtgehen – und verliert wichtiges <strong>Oxytocin</strong>.",
+        signal: "Geh auf den 5. Stuhl, sobald Gruppe 1 oder 4 sagt: „Es ist eine Schwäche, wenn einem die Meinung anderer wichtig ist!“",
+        steps: [
+          "<strong>Anknüpfen:</strong> „Ich widerspreche dem Punkt, dass es schwach ist, wenn uns die Meinung anderer etwas bedeutet…“",
+          "<strong>Studie erklären:</strong> „Nach der Soziometer-Theorie ist unser Selbstwertgefühl wie eine Tankanzeige für Gruppenzugehörigkeit: Wenn wir den Anschluss verlieren, schlägt sie Alarm.“",
+          "<strong>Bio-Link & Frage:</strong> „Wer diese Warnlampe mit ‚Am Arsch vorbei‘ abklemmt, riskiert Einsamkeit und einen Mangel am Bindungshormon <strong>Oxytocin</strong>. Würdet ihr im Auto etwa auch einfach die Tankanzeige abkleben?“"
+        ]
+      },
+      prosocial: {
+        id: "prosocial",
+        roleLabel: "Joker für Gruppe 3 · Glücks- & Medien-Check",
+        color: "#f59e0b",
+        title: "Studie 4: Das Prosozialitäts-Paradoxon (Dunn & Aknin)",
+        finding: "In mehreren Untersuchungen zeigte sich: Menschen, die anderen ehrlich helfen, Zeit miteinander teilen oder sich trauen, selbst um Rat zu bitten, sind langfristig deutlich zufriedener als Menschen, die auf ‚Ich brauche niemanden‘ (<em>Sigma-Male</em>-Ideal) machen.",
+        bioLink: "Gegenseitige Hilfe und offene Gespräche aktivieren das Belohnungssystem dauerhaft und stärken <strong>Serotonin</strong> und <strong>Oxytocin</strong> – also echtes <strong>eudämonisches Glück</strong> statt nur kurzer <strong>Dopamin</strong>-Kicks.",
+        signal: "Geh auf den 5. Stuhl, sobald jemand das Einzelkämpfer-Ideal („Ich regle alles allein, ich brauche niemanden“) verteidigt!",
+        steps: [
+          "<strong>Anknüpfen:</strong> „Zum Thema ‚Ich brauche niemanden und ziehe mein Ding allein durch‘ gibt es klare Daten aus der Glücksforschung…“",
+          "<strong>Studie erklären:</strong> „Studien zum Prosozialitäts-Paradoxon zeigen: Menschen, die anderen helfen und selbst ehrlich um Rat bitten, sind viel zufriedener als unnahbare Einzelkämpfer.“",
+          "<strong>Bio-Link & Frage:</strong> „Erst durch echte gegenseitige Unterstützung schüttet unser Gehirn <strong>Serotonin</strong> und <strong>Oxytocin</strong> für langfristiges <strong>eudämonisches Glück</strong> aus. Macht uns das coole Einzelkämpfer-Ideal also nicht eigentlich unglücklich?“"
+        ]
+      },
+      stillface: {
+        id: "stillface",
+        roleLabel: "Joker für Gruppe 4 & Gruppe 2 · Körpersprache & Resonanz",
+        color: "#f43f5e",
+        title: "Studie 5: Das Still-Face-Experiment & Spiegelneurone (Tronick)",
+        finding: "Im sogenannten <em>Still-Face</em>-Versuch reagiert ein Gesprächspartner plötzlich mit völlig regungslosem Pokerface. Beim Gegenüber löst das über <strong>Spiegelneurone</strong> innerhalb weniger Sekunden Verunsicherung, Herzklopfen und Stress aus – weil unser Gehirn normale Mimik-Antworten erwartet.",
+        bioLink: "Ein dauerhaftes <em>Nonchalant</em>-Pokerface stresst nicht nur einen selbst innerlich mit <strong>Cortisol</strong>, sondern löst auch beim Freund gegenüber sofort Stress aus und blockiert Vertrauen (<strong>Oxytocin</strong>).",
+        signal: "Geh auf den 5. Stuhl, sobald jemand behauptet: „Ein Pokerface schadet ja niemandem – jeder kann doch so cool gucken, wie er will!“",
+        steps: [
+          "<strong>Anknüpfen:</strong> „Bisher haben wir nur geschaut, was ein Pokerface mit uns selbst macht – aber was passiert eigentlich beim Gegenüber?“",
+          "<strong>Studie erklären:</strong> „Im Still-Face-Experiment reagiert eine Person plötzlich komplett regungslos. Beim Gesprächspartner steigen sofort Puls und Unruhe, weil unsere <strong>Spiegelneurone</strong> keine Antwort bekommen.“",
+          "<strong>Bio-Link & Frage:</strong> „Ein dauerhaftes Nonchalant-Gesicht löst also beim anderen <strong>Cortisol</strong> aus und verhindert <strong>Oxytocin</strong>. Wie soll da noch eine gute Freundschaft entstehen?“"
+        ]
+      }
+    };
+
+    /* STRUCTURED MODERATOR QUESTIONS FOR ROUND 1 & ROUND 2 */
+    const MOD_R1_QUESTIONS = [
+      {
+        id: "r1_open",
+        target: "Alle 4 Gruppen · Start",
+        targetColor: "#a855f7",
+        question: "„Auf TikTok und Insta sehen wir zwei Extreme: Entweder jagen wir jedem Like hinterher – oder wir tun so, als wäre uns alles egal (Nonchalant / Am Arsch vorbei). Jede Gruppe hat jetzt 60 Sekunden für ihr Eingangsstatement!“",
+        hint: "Tipp: Lasst Gruppe 1 starten, dann 2, 3 und 4. Stoppt nach jeweils 60 Sekunden freundlich ab."
+      },
+      {
+        id: "r1_g1",
+        target: "Direkt an Gruppe 1 (Selbstschutz)",
+        targetColor: "#10b981",
+        question: "„Gruppe 1, ihr sagt: ‚Am Arsch vorbei‘ schützt vor Cortisol-Stress. Mal ehrlich: Klappt dieses Abschalten wirklich, wenn die Kritik nicht von Fremden im Netz kommt, sondern von eurem besten Freund oder eurer besten Freundin?“",
+        hint: "Ziel: Gruppe 1 direkt herausfordern, damit sie nicht nur ihre Karte vorliest."
+      },
+      {
+        id: "r1_g2",
+        target: "Direkt an Gruppe 2 (Bindung)",
+        targetColor: "#38bdf8",
+        question: "„Gruppe 2, ihr betont, wie wichtig uns andere Menschen für Oxytocin und Gesundheit sind. Aber macht man sich nicht total abhängig und verletzlich, wenn einem jede Meinung aus der Klasse wichtig ist?“",
+        hint: "Ziel: Konter auf Gruppe 2 – verknüpft Bindung mit der Angst vor Ausgrenzung."
+      },
+      {
+        id: "r1_g3",
+        target: "Direkt an Gruppe 3 (Medien & Glück)",
+        targetColor: "#f59e0b",
+        question: "„Gruppe 3, wenn echte Treffen viel glücklicher machen als Likes: Warum checken wir dann im Alltag trotzdem reflexartig ständig unser Handy, Snaps und Views?“",
+        hint: "Ziel: Brücke schlagen zu Dopamin-Kick und dem Highlight-Reel-Effekt."
+      },
+      {
+        id: "r1_g4",
+        target: "Direkt an Gruppe 4 (Nonchalant)",
+        targetColor: "#f43f5e",
+        question: "„Gruppe 4, auf TikTok wirkt der Nonchalant-Trend gerade mega cool. Warum setzen so viele Jugendliche diese ‚Mir-doch-egal‘-Maske im Schulalltag überhaupt auf?“",
+        hint: "Ziel: Schutzpanzer gegen sozialen Schmerz (ACC) aufdecken."
+      },
+      {
+        id: "r1_bridge",
+        target: "Blitzrunde · Alle 4 Gruppen",
+        targetColor: "#a855f7",
+        question: "„Kurze Blitzrunde an alle vier auf dem Podium (je 1 Satz): In welcher konkreten Situation in der Schule fällt es euch persönlich am schwersten, gelassen zu bleiben?“",
+        hint: "Ideal, falls die Runde am Anfang noch stockt – holt alle 4 Sprecher ins Boot!"
+      }
+    ];
+
+    const MOD_R2_QUESTIONS = [
+      {
+        id: "r2_timeout",
+        target: "Übergang · Beraterteams & 5. Stuhl",
+        targetColor: "#a855f7",
+        question: "„Wir machen jetzt 2 Minuten Strategie-Auszeit! Beraterteams: Öffnet euren Studien-Tresor mit dem Code 4812 und macht euch bereit für den freien 5. Gaststuhl!“",
+        hint: "Timer auf 02:00 stellen und Code 4812 groß einblenden."
+      },
+      {
+        id: "r2_chat_tone",
+        target: "Alltagsproblem · Rüder Ton & Chats (Alle / Gr. 1, 2 & 4)",
+        targetColor: "#f43f5e",
+        question: "„In der Schule und in Klassenchats wird der Umgangston oft rauer – es wird beleidigt, provoziert oder passiv-aggressiv reagiert. Macht man sich durch ehrliche Betroffenheit erst recht zum Opfer – oder ist hier eine Nonchalant-Haltung schlau, weil Ärgern keinen Spaß macht, wenn niemand reagiert?“",
+        hint: "Starker Alltagsanker! Lasst zuerst Gr. 1 oder 4 antworten und gebt dann direkt an Gr. 2 weiter."
+      },
+      {
+        id: "r2_g1_diff",
+        target: "Differenzierung · Direkt an Gruppe 1",
+        targetColor: "#10b981",
+        question: "„Gruppe 1, ihr sagt, emotionale Abgrenzung hilft gegen Stress. Gilt das pauschal – oder zerbrechen daran nicht auch echte Freundschaften, wenn man Konflikte einfach mit ‚Mir egal‘ abblockt? Wo müsst ihr genau differenzieren?“",
+        hint: "Zwingt Gruppe 1 zur Unterscheidung zwischen Fremden und engen Freunden."
+      },
+      {
+        id: "r2_g4_stress",
+        target: "Streitfrage · Direkt an Gruppe 4",
+        targetColor: "#f43f5e",
+        question: "„Gruppe 4, ihr warnt vor verstecktem Cortisol-Stress beim Pokerface. Aber wenn jemand bei einem blöden Spruch cool bleibt, verhindert er doch erstmal, dass alle weiter draufhacken. Ist ‚Cool tun‘ im Schulalltag nicht manchmal doch ein guter Schutz?“",
+        hint: "Perfekter Einstieg für die Studien-Joker Reappraisal oder Still-Face auf dem 5. Stuhl."
+      },
+      {
+        id: "r2_g3_fake",
+        target: "Paradoxon · Direkt an Gruppe 3",
+        targetColor: "#f59e0b",
+        question: "„Gruppe 3, viele Nonchalant-Clips auf TikTok nach dem Motto ‚Mir ist völlig egal, was ihr denkt‘ werden extra gepostet, um möglichst viele Likes und ‚Plus-Aura‘ zu sammeln. Ist das echte Freiheit – oder nur die nächste Verkleidung für Like-Sucht?“",
+        hint: "Deckt den Widerspruch zwischen inszenierter Coolness und Dopamin-Suche auf."
+      },
+      {
+        id: "r2_g2_pressure",
+        target: "Hol-Frage · Direkt an Gruppe 2",
+        targetColor: "#38bdf8",
+        question: "„Gruppe 2, wann kippt der Wunsch nach Gruppenzugehörigkeit eigentlich in ungesunden Gruppendruck – und wie merkt man den Unterschied zwischen echten Freunden und bloßen Mitläufern?“",
+        hint: "Holt Gruppe 2 aktiv zurück, falls sie länger nichts gesagt hat."
+      },
+      {
+        id: "r2_mirror",
+        target: "Perspektivwechsel · Gruppe 2 & 4",
+        targetColor: "#38bdf8",
+        question: "„Stellt euch die andere Seite vor: Ihr erzählt einem guten Freund etwas, das euch wirklich belastet – und er sitzt da mit komplett regungslosem Gesicht und sagt: ‚Mir egal, bro.‘ Was passiert in diesem Moment im Gehirn des anderen?“",
+        hint: "Verknüpft Spiegelneurone, Cortisol und Vertrauensverlust."
+      },
+      {
+        id: "r2_society",
+        target: "Zuspitzung · Alle 4 Gruppen",
+        targetColor: "#a855f7",
+        question: "„Was passiert mit unserem Klassenklima, wenn jeder das Motto ‚Am Arsch vorbei führt auch ein Weg‘ konsequent zu Ende lebt? Wo genau verläuft die Grenze zwischen gesundem Selbstschutz und Egoismus?“",
+        hint: "Ideale Überleitung zum Abschluss-Fazit (Selektive Gelassenheit)."
+      }
+    ];
+
+    /* MODERATOR BIOLOGICAL RADAR WITH READY-TO-ASK FOLLOW-UPS */
+    const MOD_RADAR_TERMS = [
+      {
+        term: "Dopamin",
+        followUp: "Frag Gruppe 3: „Warum macht uns der kurze Dopamin-Kick durch Likes oder Snaps auf Dauer nicht wirklich zufrieden?“"
+      },
+      {
+        term: "Serotonin",
+        followUp: "Frag Gruppe 1 oder 3: „Welcher Botenstoff sorgt eigentlich für langfristige innere Ruhe – und warum leidet er unter Dauerstress?“"
+      },
+      {
+        term: "Oxytocin",
+        followUp: "Frag Gruppe 2: „Was passiert eigentlich hormonell in unserem Gehirn, wenn wir statt Likes echte Unterstützung von Freunden bekommen?“"
+      },
+      {
+        term: "Cortisol",
+        followUp: "Frag Gruppe 1 oder 4: „Welches Stresshormon steigt bei sozialer Ablehnung – oder heimlich hinter einem Pokerface – im Körper an?“"
+      },
+      {
+        term: "ACC (Sozialer Schmerz)",
+        followUp: "Frag Gruppe 1: „Warum tut Ausgrenzung im Klassenchat eigentlich fast genauso weh wie ein körperlicher Stoß – welche Hirnregion reagiert da?“"
+      },
+      {
+        term: "Vulnerabilitäts-Stress-Modell",
+        followUp: "Frag Gruppe 1: „Wie lässt sich eure Abgrenzungs-Strategie mit dem Bild vom Stressfass erklären?“"
+      },
+      {
+        term: "Salutogenese / Kohärenzgefühl",
+        followUp: "Frag Gruppe 2: „Was braucht ein Mensch laut dem Salutogenese-Modell, damit er Belastungen als sinnvoll und bewältigbar erlebt?“"
+      },
+      {
+        term: "Embodied Cognition",
+        followUp: "Frag Gruppe 4: „Kann eine dauerhaft ausdruckslose Mimik oder schlaffe ‚Mir-egal‘-Haltung auch unsere eigene Stimmung nach unten ziehen?“"
+      }
+    ];
+
+    const BINGO_TERMS = MOD_RADAR_TERMS.map(item => item.term);
+
+    const BEAMER_PHASES = [
+      {
+        id: "p1",
+        label: "Phase 1 · Team-Briefing",
+        sec: 600,
+        tag: "Vorbereitungsphase (10 Min.)",
+        headline: "Bereitet in euren Teams das 60-Sekunden-Eingangsstatement vor!",
+        subtext: "Podiumsmitglied: 3–4 Stichpunkte notieren · Beraterteam: Gegenfragen an die anderen Gruppen sammeln."
+      },
+      {
+        id: "p2",
+        label: "Phase 2 · Runde 1 (Statements)",
+        sec: 60,
+        tag: "Runde 1 · Eingangsstatements (je 60 Sek.)",
+        headline: "„Sollten wir lernen, dass uns die Meinung anderer Menschen egal ist?“",
+        subtext: "Reihenfolge: Gruppe 1 (Selbstschutz) → Gruppe 2 (Bindung) → Gruppe 3 (Medien/Glück) → Gruppe 4 (Nonchalant)."
+      },
+      {
+        id: "p3",
+        label: "Phase 3 · Runde 1 (Einstiegsrunde)",
+        sec: 480,
+        tag: "Runde 1 · Offene Einstiegsrunde",
+        headline: "Direkte Nachfragen der Moderation an die 4 Positionen",
+        subtext: "Publikum & Beraterteams: Achtet auf den Einsatz der biologischen Fachbegriffe!"
+      },
+      {
+        id: "p4",
+        label: "Phase 4 · Auszeit & Code 4812",
+        sec: 120,
+        tag: "2-Minuten-Strategie-Auszeit · Studien-Tresor",
+        headline: "Freischaltcode für alle Beraterteams: 4812",
+        subtext: "Öffnet den Tab „Runde-2-Tresor“, gebt 4812 ein und bereitet euren 3-Schritt-Beitrag für den freien 5. Stuhl vor!"
+      },
+      {
+        id: "p5",
+        label: "Phase 5 · Runde 2 & Freier 5. Stuhl",
+        sec: 600,
+        tag: "Runde 2 · Streitfragen & Freier 5. Gaststuhl",
+        headline: "Der 5. Stuhl auf dem Podium ist jetzt frei!",
+        subtext: "Beraterteams können mit ihren Studien-Jokern nach vorne kommen und neue Impulse setzen."
+      },
+      {
+        id: "p6",
+        label: "Phase 6 · Fazit & Abschluss-Votum",
+        sec: 300,
+        tag: "Runde 3 · Ergebnissicherung",
+        headline: "Welche Alltagsregel folgt aus unserer Diskussion?",
+        subtext: "Bitte gebt jetzt in der App euer persönliches Abschluss-Votum ab!"
+      }
+    ];
+
+    const VOTE_OPTIONS = [
+      { id: "v1", label: "Stimme voll zu", desc: "Selbstschutz geht vor – fremde Meinungen stressen nur." },
+      { id: "v2", label: "Eher ja", desc: "Mehr Abgrenzung tut gut, solange echte Freunde bleiben." },
+      { id: "v3", label: "Eher nein", desc: "Wir brauchen soziale Rückmeldung als Kompass." },
+      { id: "v4", label: "Lehne ich ab", desc: "Gleichgültigkeit führt zu Einsamkeit und Oxytocin-Mangel." }
+    ];
+
+    /* ==================== STATE MANAGEMENT ==================== */
+    const STORAGE_KEY = "bio_diff_podium_state_v2";
+
+    let state = {
+      loggedIn: false,
+      name: "",
+      roleId: "r1",
+      subRole: "podium",   // 'podium' | 'advisor'
+      modSubRole: "host",  // 'host' | 'beamer'
+      preVote: "",
+      postVote: "",
+      vaultUnlocked: false,
+      allStudiesUnlocked: false,
+      podiumNotes: "",
+      advisorNotes: "",
+      theoryNotes: {},
+      bingoChecked: [],
+      modQuestionsDone: [],
+      partCounts: { r1: 0, r2: 0, r3: 0, r4: 0 },
+      beamerPhaseId: "p1",
+      beamerTag: "Vorbereitungsphase (10 Min.)",
+      beamerHeadline: "Bereitet in euren Teams das 60-Sekunden-Eingangsstatement vor!",
+      beamerSubtext: "Podiumsmitglied: 3–4 Stichpunkte notieren · Beraterteam: Gegenfragen an die anderen Gruppen sammeln.",
+      beamerControlsHidden: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign({}, state, parsed);
+          if (!state.partCounts) state.partCounts = { r1: 0, r2: 0, r3: 0, r4: 0 };
+        }
+      } catch (e) {
+        console.warn("Speicherstand konnte nicht geladen werden:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Speicherstand konnte nicht gesichert werden:", e);
+      }
+    }
+
+    function getRoleObj(id) {
+      return ROLES.find(r => r.id === id) || ROLES[0];
+    }
+
+    /* ==================== LOGIN VIEW LOGIC ==================== */
+    function renderLogin() {
+      const roleGrid = document.getElementById("roleGrid");
+      roleGrid.innerHTML = "";
+
+      ROLES.forEach(role => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "role-option" + (state.roleId === role.id ? " selected" : "");
+        btn.style.setProperty("--sel-color", role.color);
+        btn.style.setProperty("--sel-bg", role.bg);
+        btn.innerHTML = `
+          <span class="role-tag" style="background:${role.bg}; color:${role.color};">${role.tag}</span>
+          <div class="role-name">${role.name}</div>
+          <div class="role-desc">${role.shortDesc}</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.roleId = role.id;
+          renderLogin();
+        });
+        roleGrid.appendChild(btn);
+      });
+
+      const selectedRole = getRoleObj(state.roleId);
+      const subroleSection = document.getElementById("subroleSection");
+      const modSubroleSection = document.getElementById("modSubroleSection");
+      const preVoteSection = document.getElementById("preVoteSection");
+
+      if (selectedRole.isModerator) {
+        subroleSection.classList.add("hidden");
+        modSubroleSection.classList.remove("hidden");
+        preVoteSection.classList.add("hidden");
+      } else {
+        subroleSection.classList.remove("hidden");
+        modSubroleSection.classList.add("hidden");
+        preVoteSection.classList.remove("hidden");
+      }
+
+      document.getElementById("optPodium").classList.toggle("selected", state.subRole === "podium");
+      document.getElementById("optAdvisor").classList.toggle("selected", state.subRole === "advisor");
+      document.getElementById("optModHost").classList.toggle("selected", state.modSubRole === "host");
+      document.getElementById("optModBeamer").classList.toggle("selected", state.modSubRole === "beamer");
+
+      const preVoteGrid = document.getElementById("preVoteGrid");
+      preVoteGrid.innerHTML = "";
+      VOTE_OPTIONS.forEach(v => {
+        const vBtn = document.createElement("button");
+        vBtn.type = "button";
+        vBtn.className = "vote-btn" + (state.preVote === v.id ? " selected" : "");
+        vBtn.innerHTML = `
+          <div style="font-weight:800; margin-bottom:2px;">${v.label}</div>
+          <div style="font-size:0.78rem; color:var(--text-muted); font-weight:400;">${v.desc}</div>
+        `;
+        vBtn.addEventListener("click", () => {
+          state.preVote = v.id;
+          renderLogin();
+        });
+        preVoteGrid.appendChild(vBtn);
+      });
+
+      document.getElementById("inputName").value = state.name;
+    }
+
+    document.getElementById("optPodium").addEventListener("click", () => {
+      state.subRole = "podium";
+      renderLogin();
+    });
+
+    document.getElementById("optAdvisor").addEventListener("click", () => {
+      state.subRole = "advisor";
+      renderLogin();
+    });
+
+    document.getElementById("optModHost").addEventListener("click", () => {
+      state.modSubRole = "host";
+      renderLogin();
+    });
+
+    document.getElementById("optModBeamer").addEventListener("click", () => {
+      state.modSubRole = "beamer";
+      renderLogin();
+    });
+
+    document.getElementById("btnStartApp").addEventListener("click", () => {
+      const nameVal = document.getElementById("inputName").value.trim();
+      const errBox = document.getElementById("loginError");
+      const role = getRoleObj(state.roleId);
+
+      if (!nameVal) {
+        errBox.textContent = "Bitte gib zuerst deinen Vornamen ein.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!role.isModerator && !state.preVote) {
+        errBox.textContent = "Bitte wähle kurz dein Einstiegs-Votum unter Punkt 3 aus.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      state.name = nameVal;
+      state.loggedIn = true;
+      saveState();
+      renderApp();
+    });
+
+    /* ==================== APP ROUTING & TOPBAR ==================== */
+    function renderApp() {
+      const viewLogin = document.getElementById("viewLogin");
+      const viewPodium = document.getElementById("viewPodium");
+      const viewAdvisor = document.getElementById("viewAdvisor");
+      const viewModerator = document.getElementById("viewModerator");
+      const viewBeamer = document.getElementById("viewBeamer");
+      const viewConclusion = document.getElementById("viewStandaloneConclusion");
+      const topbarUser = document.getElementById("topbarUser");
+      const globalBanner = document.getElementById("globalQuestionBanner");
+
+      viewLogin.classList.add("hidden");
+      viewPodium.classList.add("hidden");
+      viewAdvisor.classList.add("hidden");
+      viewModerator.classList.add("hidden");
+      viewBeamer.classList.add("hidden");
+      viewConclusion.classList.add("hidden");
+      globalBanner.classList.remove("hidden");
+
+      if (!state.loggedIn) {
+        topbarUser.classList.add("hidden");
+        document.documentElement.style.setProperty("--accent", "#38bdf8");
+        viewLogin.classList.remove("hidden");
+        renderLogin();
+        return;
+      }
+
+      const role = getRoleObj(state.roleId);
+      document.documentElement.style.setProperty("--accent", role.color);
+      document.getElementById("brandDot").style.background = role.color;
+      document.getElementById("brandDot").style.boxShadow = `0 0 10px ${role.color}`;
+
+      topbarUser.classList.remove("hidden");
+      document.getElementById("userNameBadge").textContent = state.name;
+
+      const roleBadge = document.getElementById("userRoleBadge");
+      roleBadge.style.color = role.color;
+      roleBadge.style.borderColor = role.color;
+      roleBadge.style.background = role.bg;
+
+      const btnSwitch = document.getElementById("btnSwitchSubrole");
+      btnSwitch.classList.remove("hidden");
+
+      if (role.isModerator) {
+        if (state.modSubRole === "beamer") {
+          roleBadge.textContent = "📽️ Beamer-Regie";
+          btnSwitch.textContent = "→ Gesprächsleitung";
+          globalBanner.classList.add("hidden");
+          viewBeamer.classList.remove("hidden");
+          renderBeamerView();
+        } else {
+          roleBadge.textContent = "🎙️ Moderation";
+          btnSwitch.textContent = "→ Beamer-Regie";
+          viewModerator.classList.remove("hidden");
+          renderModeratorView();
+        }
+      } else if (state.subRole === "podium") {
+        roleBadge.textContent = `${role.shortName} · Podium`;
+        btnSwitch.textContent = "→ Ins Beraterteam";
+        viewPodium.classList.remove("hidden");
+        renderPodiumView(role);
+      } else {
+        roleBadge.textContent = `${role.shortName} · Berater`;
+        btnSwitch.textContent = "→ Aufs Podium";
+        viewAdvisor.classList.remove("hidden");
+        renderAdvisorView(role);
+      }
+    }
+
+    document.getElementById("btnSwitchSubrole").addEventListener("click", () => {
+      const role = getRoleObj(state.roleId);
+      if (role.isModerator) {
+        state.modSubRole = state.modSubRole === "host" ? "beamer" : "host";
+      } else {
+        state.subRole = state.subRole === "podium" ? "advisor" : "podium";
+      }
+      saveState();
+      renderApp();
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      state.loggedIn = false;
+      saveState();
+      renderApp();
+    });
+
+    /* ==================== HELPER: CHIPS & ARGUMENTS ==================== */
+    function renderConceptChips(concepts, containerId, infoBoxId) {
+      const container = document.getElementById(containerId);
+      const infoBox = document.getElementById(infoBoxId);
+      container.innerHTML = "";
+      infoBox.classList.add("hidden");
+
+      concepts.forEach(term => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "bio-chip";
+        chip.textContent = "ℹ️ " + term;
+        chip.addEventListener("click", () => {
+          const wasActive = chip.classList.contains("active");
+          container.querySelectorAll(".bio-chip").forEach(c => c.classList.remove("active"));
+          if (wasActive) {
+            infoBox.classList.add("hidden");
+          } else {
+            chip.classList.add("active");
+            infoBox.innerHTML = `<strong>${term}:</strong> ${CONCEPT_GLOSSARY[term] || ""}`;
+            infoBox.classList.remove("hidden");
+          }
+        });
+        container.appendChild(chip);
+      });
+    }
+
+    function renderArguments(args, listId) {
+      const ul = document.getElementById(listId);
+      ul.innerHTML = "";
+      args.forEach(html => {
+        const li = document.createElement("li");
+        li.className = "arg-item";
+        li.innerHTML = html;
+        ul.appendChild(li);
+      });
+    }
+
+    /* ==================== VIEW 2: PODIUM MEMBER ==================== */
+    let podiumPracticeInterval = null;
+    let podiumPracticeSec = 60;
+
+    function renderPodiumView(role) {
+      const tag = document.getElementById("podiumRoleTag");
+      tag.textContent = role.tag;
+      tag.style.background = role.bg;
+      tag.style.color = role.color;
+
+      document.getElementById("podiumRoleTitle").textContent = role.name;
+      document.getElementById("podiumCoreThesis").textContent = role.thesis;
+
+      renderConceptChips(role.concepts, "podiumChips", "podiumChipInfo");
+      renderArguments(role.arguments, "podiumArgList");
+
+      const notesEl = document.getElementById("podiumNotes");
+      notesEl.value = state.podiumNotes || "";
+      notesEl.oninput = () => {
+        state.podiumNotes = notesEl.value;
+        saveState();
+      };
+    }
+
+    document.getElementById("btnPodiumPracticeTimer").addEventListener("click", function () {
+      if (podiumPracticeInterval) {
+        clearInterval(podiumPracticeInterval);
+        podiumPracticeInterval = null;
+        podiumPracticeSec = 60;
+        this.textContent = "60s-Probe-Timer starten";
+        return;
+      }
+      podiumPracticeSec = 60;
+      this.textContent = "⏳ 01:00 (Stopp)";
+      podiumPracticeInterval = setInterval(() => {
+        podiumPracticeSec--;
+        if (podiumPracticeSec <= 0) {
+          clearInterval(podiumPracticeInterval);
+          podiumPracticeInterval = null;
+          this.textContent = "✅ 60s um! (Neu starten)";
+          playSoftChime();
+        } else {
+          const s = String(podiumPracticeSec).padStart(2, "0");
+          this.textContent = `⏳ 00:${s} (Stopp)`;
+        }
+      }, 1000);
+    });
+
+    document.getElementById("btnGoConclusionFromPodium").addEventListener("click", () => {
+      document.getElementById("viewPodium").classList.add("hidden");
+      document.getElementById("viewStandaloneConclusion").classList.remove("hidden");
+      renderConclusionBlock("standaloneConclusionSlot");
+    });
+
+    document.getElementById("btnBackToRole").addEventListener("click", () => {
+      renderApp();
+    });
+
+    /* ==================== VIEW 3: ADVISOR TEAM ==================== */
+    function renderAdvisorView(role) {
+      const tag = document.getElementById("advRoleTag");
+      tag.textContent = role.tag;
+      tag.style.background = role.bg;
+      tag.style.color = role.color;
+
+      document.getElementById("advRoleTitle").textContent = role.name;
+      document.getElementById("advCoreThesis").textContent = role.thesis;
+
+      renderConceptChips(role.concepts, "advChips", "advChipInfo");
+      renderArguments(role.arguments, "advArgList");
+
+      const advNotes = document.getElementById("advisorNotes");
+      advNotes.value = state.advisorNotes || "";
+      advNotes.oninput = () => {
+        state.advisorNotes = advNotes.value;
+        saveState();
+      };
+
+      if (state.vaultUnlocked) {
+        document.getElementById("vaultLockedView").classList.add("hidden");
+        document.getElementById("vaultUnlockedView").classList.remove("hidden");
+        renderAdvisorTheories(role);
+      } else {
+        document.getElementById("vaultLockedView").classList.remove("hidden");
+        document.getElementById("vaultUnlockedView").classList.add("hidden");
+      }
+
+      renderBingo();
+      renderConclusionBlock("advisorConclusionSlot");
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".adv-tab-panel").forEach(panel => {
+          panel.classList.toggle("hidden", panel.id !== target);
+        });
+      });
+    });
+
+    document.getElementById("btnUnlockVault").addEventListener("click", () => {
+      const val = document.getElementById("inputVaultCode").value.trim();
+      const err = document.getElementById("vaultError");
+      if (val === UNLOCK_CODE) {
+        err.classList.add("hidden");
+        state.vaultUnlocked = true;
+        saveState();
+        renderAdvisorView(getRoleObj(state.roleId));
+      } else {
+        err.classList.remove("hidden");
+      }
+    });
+
+    function renderAdvisorTheories(role) {
+      const container = document.getElementById("advisorTheoryContainer");
+      container.innerHTML = "";
+
+      const ids = state.allStudiesUnlocked
+        ? Object.keys(THEORY_CARDS)
+        : (role.theoryIds || []);
+
+      ids.forEach(tid => {
+        const cardData = THEORY_CARDS[tid];
+        if (!cardData) return;
+
+        const savedNote = (state.theoryNotes && state.theoryNotes[tid]) || "";
+        const stepsHtml = cardData.steps.map(s => `<li>${s}</li>`).join("");
+
+        const div = document.createElement("div");
+        div.className = "theory-card";
+        div.style.borderLeftColor = cardData.color;
+        div.innerHTML = `
+          <div class="theory-badge" style="color:${cardData.color};">${cardData.roleLabel}</div>
+          <h4 class="theory-title">${cardData.title}</h4>
+          <p style="font-size:0.9rem; margin:0 0 8px 0;"><strong>1. Kurz erklärt:</strong> ${cardData.finding}</p>
+          <p style="font-size:0.89rem; color:#e2e8f0; margin:0 0 10px 0;"><strong>2. Biologischer Zusammenhang:</strong> ${cardData.bioLink}</p>
+          <div class="signal-box">
+            <strong>⚡ Einsatz-Signal:</strong> ${cardData.signal}
+          </div>
+          <div class="starter-box">
+            <strong>🗣️ Dein 3-Schritt-Redebeitrag für den freien 5. Stuhl:</strong>
+            <ol class="step-speech-list">${stepsHtml}</ol>
+          </div>
+          <label class="field-label" style="margin-top:8px;">Eigene Stichpunkte / Ergänzung (optional):</label>
+          <textarea class="theory-note-input" data-tid="${tid}" style="min-height:64px;" placeholder="Wen auf dem Podium sprichst du direkt an?">${savedNote}</textarea>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn-primary btn-open-cheatsheet" data-tid="${tid}">🪑 Auf den freien 5. Stuhl wechseln (Spickzettel-Modus)</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll(".theory-note-input").forEach(ta => {
+        ta.addEventListener("input", () => {
+          const tid = ta.getAttribute("data-tid");
+          if (!state.theoryNotes) state.theoryNotes = {};
+          state.theoryNotes[tid] = ta.value;
+          saveState();
+        });
+      });
+
+      container.querySelectorAll(".btn-open-cheatsheet").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const tid = btn.getAttribute("data-tid");
+          openCheatSheet(tid);
+        });
+      });
+    }
+
+    function openCheatSheet(tid) {
+      const data = THEORY_CARDS[tid];
+      if (!data) return;
+      const note = (state.theoryNotes && state.theoryNotes[tid]) || "(Nutze einfach die 3 Schritte oben – sie sind schon fertig formuliert!)";
+      document.getElementById("csBadge").textContent = data.roleLabel;
+      document.getElementById("csBadge").style.color = data.color;
+      document.getElementById("csTitle").textContent = data.title;
+      document.getElementById("csFinding").innerHTML = data.bioLink;
+      document.getElementById("csStepsList").innerHTML = data.steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("csUserNotes").textContent = note;
+      document.getElementById("cheatSheetOverlay").classList.remove("hidden");
+    }
+
+    document.getElementById("btnCloseCheatSheet").addEventListener("click", () => {
+      document.getElementById("cheatSheetOverlay").classList.add("hidden");
+    });
+    document.getElementById("btnCloseCheatSheetBottom").addEventListener("click", () => {
+      document.getElementById("cheatSheetOverlay").classList.add("hidden");
+    });
+
+    function renderBingo() {
+      const grid = document.getElementById("bingoGrid");
+      grid.innerHTML = "";
+      if (!Array.isArray(state.bingoChecked)) state.bingoChecked = [];
+
+      BINGO_TERMS.forEach(term => {
+        const isChecked = state.bingoChecked.includes(term);
+        const cell = document.createElement("div");
+        cell.className = "bingo-cell" + (isChecked ? " checked" : "");
+        cell.textContent = (isChecked ? "✅ " : "⬜ ") + term;
+        cell.addEventListener("click", () => {
+          if (state.bingoChecked.includes(term)) {
+            state.bingoChecked = state.bingoChecked.filter(t => t !== term);
+          } else {
+            state.bingoChecked.push(term);
+          }
+          saveState();
+          renderBingo();
+        });
+        grid.appendChild(cell);
+      });
+
+      const count = state.bingoChecked.length;
+      document.getElementById("bingoCountBadge").textContent = `${count}/${BINGO_TERMS.length}`;
+      document.getElementById("bingoCompleteBanner").classList.toggle("hidden", count < BINGO_TERMS.length);
+    }
+
+    /* ==================== SHARED TIMER ENGINE (MODERATOR & BEAMER) ==================== */
+    let sharedTimerSec = 60;
+    let sharedTimerInterval = null;
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function syncAllTimerDisplays() {
+      const formatted = formatMMSS(sharedTimerSec);
+      const disp1 = document.getElementById("modTimerDisplay");
+      const disp2 = document.getElementById("beamerTimerDisplay");
+
+      [disp1, disp2].forEach(el => {
+        if (!el) return;
+        el.textContent = formatted;
+        el.classList.remove("warning", "danger");
+        if (sharedTimerSec > 0 && sharedTimerSec <= 10) {
+          el.classList.add("warning");
+        } else if (sharedTimerSec === 0) {
+          el.classList.add("danger");
+        }
+      });
+
+      const btn1 = document.getElementById("btnTimerToggle");
+      const btn2 = document.getElementById("btnBeamerTimerToggle");
+      if (sharedTimerInterval) {
+        if (btn1) btn1.textContent = "⏸ Pause";
+        if (btn2) btn2.textContent = "⏸ Pause";
+      } else {
+        if (btn1) btn1.textContent = "▶ Start";
+        if (btn2) btn2.textContent = "▶ Timer Start";
+      }
+    }
+
+    function setTimerSeconds(sec) {
+      if (sharedTimerInterval) {
+        clearInterval(sharedTimerInterval);
+        sharedTimerInterval = null;
+      }
+      sharedTimerSec = sec;
+      syncAllTimerDisplays();
+    }
+
+    function toggleSharedTimer() {
+      if (sharedTimerInterval) {
+        clearInterval(sharedTimerInterval);
+        sharedTimerInterval = null;
+        syncAllTimerDisplays();
+        return;
+      }
+      if (sharedTimerSec <= 0) sharedTimerSec = 60;
+      sharedTimerInterval = setInterval(() => {
+        sharedTimerSec--;
+        syncAllTimerDisplays();
+        if (sharedTimerSec <= 0) {
+          clearInterval(sharedTimerInterval);
+          sharedTimerInterval = null;
+          syncAllTimerDisplays();
+          playSoftChime();
+        }
+      }, 1000);
+      syncAllTimerDisplays();
+    }
+
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.9);
+      } catch (e) {}
+    }
+
+    document.querySelectorAll("[data-sec]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setTimerSeconds(parseInt(btn.getAttribute("data-sec"), 10) || 60);
+      });
+    });
+
+    document.getElementById("btnTimerToggle").addEventListener("click", toggleSharedTimer);
+    document.getElementById("btnTimerReset").addEventListener("click", () => setTimerSeconds(60));
+    document.getElementById("btnBeamerTimerToggle").addEventListener("click", toggleSharedTimer);
+    document.getElementById("btnBeamerTimerReset").addEventListener("click", () => {
+      const ph = BEAMER_PHASES.find(p => p.id === state.beamerPhaseId) || BEAMER_PHASES[0];
+      setTimerSeconds(ph.sec);
+    });
+
+    /* ==================== VIEW 4A: MODERATOR HOST COCKPIT ==================== */
+    document.getElementById("btnSwitchToBeamerFromHost").addEventListener("click", () => {
+      state.modSubRole = "beamer";
+      saveState();
+      renderApp();
+    });
+
+    document.getElementById("btnShowCodeOverlay").addEventListener("click", () => {
+      document.getElementById("codeOverlay").classList.remove("hidden");
+    });
+    document.getElementById("btnCloseCodeOverlay").addEventListener("click", () => {
+      document.getElementById("codeOverlay").classList.add("hidden");
+    });
+
+    document.querySelectorAll("[data-modtab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-modtab]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-modtab");
+        document.querySelectorAll(".mod-tab-panel").forEach(p => {
+          p.classList.toggle("hidden", p.id !== target);
+        });
+      });
+    });
+
+    function sendQuestionToBeamer(tag, question, hint) {
+      state.beamerTag = tag;
+      state.beamerHeadline = question;
+      state.beamerSubtext = hint || "Diskussion auf dem Podium";
+      saveState();
+    }
+
+    function renderParticipationTracker() {
+      const grid = document.getElementById("participationGrid");
+      grid.innerHTML = "";
+      const groupRoles = ROLES.filter(r => !r.isModerator);
+      const counts = groupRoles.map(r => state.partCounts[r.id] || 0);
+      const maxCount = Math.max(...counts, 0);
+
+      groupRoles.forEach(r => {
+        const val = state.partCounts[r.id] || 0;
+        const isQuiet = maxCount >= 2 && val < maxCount - 1;
+        const card = document.createElement("div");
+        card.className = "part-card" + (isQuiet ? " quiet-alert" : "");
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-weight:800; font-size:0.85rem; color:${r.color};">${r.shortName}</span>
+            <span style="font-weight:900; font-size:1.1rem;">${val}×</span>
+          </div>
+          ${isQuiet ? `<div style="font-size:0.75rem; color:#fbbf24; font-weight:700;">⚠️ Wenig Redezeit – jetzt anspielen!</div>` : `<div style="font-size:0.75rem; color:var(--text-muted);">Wortmeldungen</div>`}
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-mini" data-part-dec="${r.id}" style="flex:1;">-1</button>
+            <button type="button" class="btn-mini" data-part-inc="${r.id}" style="flex:2; border-color:${r.color}; color:${r.color};">+1 Beitrag</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-part-inc]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-part-inc");
+          state.partCounts[id] = (state.partCounts[id] || 0) + 1;
+          saveState();
+          renderParticipationTracker();
+        });
+      });
+
+      grid.querySelectorAll("[data-part-dec]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-part-dec");
+          state.partCounts[id] = Math.max(0, (state.partCounts[id] || 0) - 1);
+          saveState();
+          renderParticipationTracker();
+        });
+      });
+    }
+
+    function renderModQuestionList(questions, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      if (!Array.isArray(state.modQuestionsDone)) state.modQuestionsDone = [];
+
+      questions.forEach(q => {
+        const isDone = state.modQuestionsDone.includes(q.id);
+        const card = document.createElement("div");
+        card.className = "mod-q-card" + (isDone ? " done" : "");
+        card.innerHTML = `
+          <div class="mod-q-header">
+            <span class="target-pill" style="background:rgba(255,255,255,0.07); color:${q.targetColor}; border:1px solid ${q.targetColor};">${q.target}</span>
+            <button type="button" class="btn-mini" data-qdone="${q.id}">${isDone ? "✅ Gestellt (Rückgängig)" : "⬜ Als gestellt abhaken"}</button>
+          </div>
+          <div class="mod-q-text">${q.question}</div>
+          <div class="mod-q-hint">💡 ${q.hint}</div>
+          <div class="mod-q-actions">
+            <button type="button" class="btn-mini" data-qbeamer="${q.id}" style="border-color:#a855f7; color:#e9d5ff;">📽️ Auf Beamer-Regie laden</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll("[data-qdone]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qdone");
+          if (state.modQuestionsDone.includes(qid)) {
+            state.modQuestionsDone = state.modQuestionsDone.filter(x => x !== qid);
+          } else {
+            state.modQuestionsDone.push(qid);
+          }
+          saveState();
+          renderModeratorView();
+        });
+      });
+
+      container.querySelectorAll("[data-qbeamer]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = btn.getAttribute("data-qbeamer");
+          const qObj = [...MOD_R1_QUESTIONS, ...MOD_R2_QUESTIONS].find(item => item.id === qid);
+          if (qObj) {
+            sendQuestionToBeamer(qObj.target, qObj.question, "Aktuelle Frage der Moderation");
+            btn.textContent = "✅ Für Beamer-Regie bereit!";
+            setTimeout(() => {
+              btn.textContent = "📽️ Auf Beamer-Regie laden";
+            }, 1800);
+          }
+        });
+      });
+    }
+
+    function renderModRadar() {
+      const container = document.getElementById("modRadarList");
+      container.innerHTML = "";
+      if (!Array.isArray(state.bingoChecked)) state.bingoChecked = [];
+
+      MOD_RADAR_TERMS.forEach(item => {
+        const isCovered = state.bingoChecked.includes(item.term);
+        const div = document.createElement("div");
+        div.className = "radar-item" + (isCovered ? " covered" : "");
+        div.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <strong style="font-size:0.96rem; color:${isCovered ? "#6ee7b7" : "#ffffff"};">
+              ${isCovered ? "✅" : "⏳"} ${item.term}
+            </strong>
+            <button type="button" class="btn-mini" data-radar-term="${item.term}">
+              ${isCovered ? "Als offen markieren" : "Als genannt abhaken"}
+            </button>
+          </div>
+          <div style="font-size:0.86rem; color:${isCovered ? "#94a3b8" : "#fde68a"};">
+            ${isCovered ? "Wurde bereits fachlich eingebracht." : `<strong>Nachhak-Frage für euch:</strong> ${item.followUp}`}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      container.querySelectorAll("[data-radar-term]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const term = btn.getAttribute("data-radar-term");
+          if (state.bingoChecked.includes(term)) {
+            state.bingoChecked = state.bingoChecked.filter(t => t !== term);
+          } else {
+            state.bingoChecked.push(term);
+          }
+          saveState();
+          renderModeratorView();
+        });
+      });
+
+      document.getElementById("modRadarBadge").textContent = `${state.bingoChecked.length}/${MOD_RADAR_TERMS.length}`;
+    }
+
+    function renderModeratorView() {
+      syncAllTimerDisplays();
+      renderParticipationTracker();
+      renderModQuestionList(MOD_R1_QUESTIONS, "modR1List");
+      renderModQuestionList(MOD_R2_QUESTIONS, "modR2List");
+      renderModRadar();
+
+      const studiesContainer = document.getElementById("modAllStudiesList");
+      studiesContainer.innerHTML = "";
+      Object.values(THEORY_CARDS).forEach(st => {
+        const div = document.createElement("div");
+        div.className = "theory-card";
+        div.style.borderLeftColor = st.color;
+        div.innerHTML = `
+          <div class="theory-badge" style="color:${st.color};">${st.roleLabel}</div>
+          <h4 class="theory-title">${st.title}</h4>
+          <p style="font-size:0.88rem; margin:0 0 6px 0;">${st.finding}</p>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin:0;"><strong>Bio-Link:</strong> ${st.bioLink}</p>
+        `;
+        studiesContainer.appendChild(div);
+      });
+
+      renderConclusionBlock("modConclusionSlot");
+    }
+
+    /* ==================== VIEW 4B: BEAMER DIRECTOR MODE ==================== */
+    document.getElementById("btnSwitchToHostFromBeamer").addEventListener("click", () => {
+      state.modSubRole = "host";
+      saveState();
+      renderApp();
+    });
+
+    document.getElementById("btnToggleBeamerControls").addEventListener("click", function () {
+      state.beamerControlsHidden = !state.beamerControlsHidden;
+      saveState();
+      renderBeamerView();
+    });
+
+    document.getElementById("btnBeamerShowCode").addEventListener("click", () => {
+      state.beamerPhaseId = "p4";
+      state.beamerTag = "2-Minuten-Strategie-Auszeit · Studien-Tresor";
+      state.beamerHeadline = "Freischaltcode für alle Beraterteams: 4812";
+      state.beamerSubtext = "Öffnet den Tab „Runde-2-Tresor“, gebt 4812 ein und bereitet euren 3-Schritt-Beitrag für den freien 5. Stuhl vor!";
+      setTimerSeconds(120);
+      saveState();
+      renderBeamerView();
+    });
+
+    document.getElementById("btnBeamerShowSummary").addEventListener("click", () => {
+      state.beamerPhaseId = "p6";
+      state.beamerTag = "Ergebnissicherung · Das Fazit der Unterrichtsreihe";
+      state.beamerHeadline = "„Selektive Gelassenheit“: Ich filtere bewusst, wessen Meinung mein Stressfass füllen darf!";
+      state.beamerSubtext = "Filter 1 (Außen): Likes & fremde Urteile abprallen lassen (Cortisol-Schutz) · Filter 2 (Nahbereich): Ehrliche Freundschaften & Resonanz zulassen (Serotonin & Oxytocin).";
+      saveState();
+      renderBeamerView();
+    });
+
+    function renderBeamerView() {
+      syncAllTimerDisplays();
+
+      const activePhase = BEAMER_PHASES.find(p => p.id === state.beamerPhaseId) || BEAMER_PHASES[0];
+      document.getElementById("beamerActivePhasePill").textContent = activePhase.label;
+      document.getElementById("beamerStageTag").textContent = state.beamerTag;
+      document.getElementById("beamerStageHeadline").textContent = state.beamerHeadline;
+      document.getElementById("beamerStageSubtext").textContent = state.beamerSubtext;
+
+      // Toggle controls deck
+      const deck = document.getElementById("beamerControlDeck");
+      const toggleBtn = document.getElementById("btnToggleBeamerControls");
+      deck.classList.toggle("hidden", !!state.beamerControlsHidden);
+      toggleBtn.textContent = state.beamerControlsHidden
+        ? "🎛️ Regie-Steuerung wieder einblenden"
+        : "🎛️ Regie-Steuerung ausblenden (Reine Beamer-Ansicht)";
+
+      // Render Beamer Bingo Bar
+      const bar = document.getElementById("beamerBingoBar");
+      bar.innerHTML = "";
+      if (!Array.isArray(state.bingoChecked)) state.bingoChecked = [];
+
+      BINGO_TERMS.forEach(term => {
+        const active = state.bingoChecked.includes(term);
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "beamer-term-pill" + (active ? " active" : "");
+        pill.textContent = (active ? "✅ " : "⬜ ") + term;
+        pill.addEventListener("click", () => {
+          if (state.bingoChecked.includes(term)) {
+            state.bingoChecked = state.bingoChecked.filter(t => t !== term);
+          } else {
+            state.bingoChecked.push(term);
+          }
+          saveState();
+          renderBeamerView();
+        });
+        bar.appendChild(pill);
+      });
+      document.getElementById("beamerBingoCounter").textContent = `${state.bingoChecked.length} / ${BINGO_TERMS.length} Begriffe eingebaut`;
+
+      // Phase Buttons
+      const phaseWrap = document.getElementById("beamerPhaseButtons");
+      phaseWrap.innerHTML = "";
+      BEAMER_PHASES.forEach(ph => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-secondary";
+        if (ph.id === state.beamerPhaseId) {
+          b.style.borderColor = "#a855f7";
+          b.style.background = "rgba(168,85,247,0.18)";
+        }
+        b.textContent = `${ph.label} (${formatMMSS(ph.sec)})`;
+        b.addEventListener("click", () => {
+          state.beamerPhaseId = ph.id;
+          state.beamerTag = ph.tag;
+          state.beamerHeadline = ph.headline;
+          state.beamerSubtext = ph.subtext;
+          setTimerSeconds(ph.sec);
+          saveState();
+          renderBeamerView();
+        });
+        phaseWrap.appendChild(b);
+      });
+
+      // Question Picker
+      const qPicker = document.getElementById("beamerQuestionPicker");
+      qPicker.innerHTML = "";
+      const allQuestions = [...MOD_R1_QUESTIONS.slice(1), ...MOD_R2_QUESTIONS.slice(1)];
+      allQuestions.forEach(q => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = "btn-secondary";
+        item.style.textAlign = "left";
+        item.style.justifyContent = "flex-start";
+        item.innerHTML = `<span style="color:${q.targetColor}; font-weight:800; flex-shrink:0;">[${q.target}]</span> <span>${q.question}</span>`;
+        item.addEventListener("click", () => {
+          state.beamerTag = q.target;
+          state.beamerHeadline = q.question;
+          state.beamerSubtext = "Aktuelle Diskussionsfrage auf dem Podium";
+          saveState();
+          renderBeamerView();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        qPicker.appendChild(item);
+      });
+    }
+
+    /* ==================== CONCLUSION & POST-VOTE BLOCK ==================== */
+    function renderConclusionBlock(slotId) {
+      const slot = document.getElementById(slotId);
+      if (!slot) return;
+
+      const role = getRoleObj(state.roleId);
+      const preObj = VOTE_OPTIONS.find(v => v.id === state.preVote);
+      const postObj = VOTE_OPTIONS.find(v => v.id === state.postVote);
+
+      let voteHtml = "";
+      if (!role.isModerator) {
+        voteHtml = `
+          <div class="card">
+            <h3 class="card-title">📊 Dein Abschluss-Votum (nach der Diskussion)</h3>
+            <p class="section-subtitle">
+              Dein Einstiegs-Votum vor der Debatte war: <strong>${preObj ? preObj.label : "nicht gewählt"}</strong>. Wie entscheidest du dich jetzt?
+            </p>
+            <div class="vote-grid" id="${slotId}_postVotes"></div>
+            ${postObj ? `
+              <div style="margin-top:12px; padding:11px 14px; border-radius:10px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); font-size:0.9rem;">
+                <strong>Dein Vergleich:</strong> Vorher <em>„${preObj ? preObj.label : "–"}“</em> &rarr; Nachher <em>„${postObj.label}“</em>
+                ${preObj && preObj.id !== postObj.id ? " (Deine Position hat sich durch die Debatte verschoben!)" : " (Du bist bei deiner Einschätzung geblieben.)"}
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      slot.innerHTML = `
+        ${voteHtml}
+        <div class="card" style="border-left:4px solid #10b981;">
+          <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em; color:#6ee7b7; font-weight:800;">Ergebnissicherung · Das Fazit der Unterrichtsreihe</div>
+          <h3 class="card-title" style="font-size:1.2rem; margin-top:4px;">⚖️ „Selektive Gelassenheit“ statt radikaler Gleichgültigkeit</h3>
+          <p style="font-size:0.94rem; margin-bottom:14px;">
+            <strong>Leitsatz:</strong> Nicht <em>„Alles und jeder ist mir egal“</em>, sondern: <strong>„Ich filtere bewusst, wessen Meinung mein Stressfass füllen darf!“</strong>
+          </p>
+          <div class="two-col">
+            <div class="filter-card" style="border-top:3px solid #10b981;">
+              <div style="font-weight:800; color:#6ee7b7; margin-bottom:6px;">Filter 1: Abgrenzung nach außen (Cortisol-Schutz)</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-main);">
+                <li>Anonyme Urteile, Likes und <em>Highlight-Reel</em>-Vergleiche bewusst abprallen lassen (<em>Spotlight-Effekt</em> &amp; <em>Reappraisal</em>).</li>
+                <li>Drosselt den Stress-Zulauf im <strong>Vulnerabilitäts-Stress-Modell</strong> und schützt die <strong>Serotonin</strong>-Bildung.</li>
+              </ul>
+            </div>
+            <div class="filter-card" style="border-top:3px solid #38bdf8;">
+              <div style="font-weight:800; color:#7dd3fc; margin-bottom:6px;">Filter 2: Offenheit im Nahbereich (Serotonin &amp; Oxytocin)</div>
+              <ul style="margin:0; padding-left:18px; font-size:0.88rem; color:var(--text-main);">
+                <li>Ehrliche Rückmeldungen enger Freundinnen, Freunde und der Familie zulassen statt <em>Nonchalant</em>-Pokerface (<em>Expressive Suppression</em>).</li>
+                <li>Fördert <strong>Oxytocin</strong> (<em>Social Buffering</em>), <strong>Kohärenzgefühl</strong> und langfristiges <strong>eudämonisches Glück</strong>.</li>
+              </ul>
+            </div>
+          </div>
+          ${!role.isModerator ? `
+            <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <span style="font-size:0.86rem; color:var(--text-muted);">Für die Klausurvorbereitung alle 5 Studien-Karten der anderen Gruppen freischalten:</span>
+              <button type="button" class="btn-secondary" id="${slotId}_unlockAllBtn">${state.allStudiesUnlocked ? "✅ Alle 5 Studien freigeschaltet" : "📚 Alle 5 Studien-Karten anzeigen"}</button>
+            </div>
+            <div id="${slotId}_allStudiesBox" style="margin-top:14px;"></div>
+          ` : ""}
+        </div>
+      `;
+
+      if (!role.isModerator) {
+        const pvGrid = document.getElementById(`${slotId}_postVotes`);
+        VOTE_OPTIONS.forEach(v => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vote-btn" + (state.postVote === v.id ? " selected" : "");
+          btn.innerHTML = `
+            <div style="font-weight:800; margin-bottom:2px;">${v.label}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted); font-weight:400;">${v.desc}</div>
+          `;
+          btn.addEventListener("click", () => {
+            state.postVote = v.id;
+            saveState();
+            renderConclusionBlock(slotId);
+          });
+          pvGrid.appendChild(btn);
+        });
+
+        const unlockAllBtn = document.getElementById(`${slotId}_unlockAllBtn`);
+        const allBox = document.getElementById(`${slotId}_allStudiesBox`);
+
+        function renderAllStudiesInConclusion() {
+          if (!state.allStudiesUnlocked) {
+            allBox.innerHTML = "";
+            return;
+          }
+          allBox.innerHTML = "";
+          Object.values(THEORY_CARDS).forEach(st => {
+            const d = document.createElement("div");
+            d.className = "theory-card";
+            d.style.borderLeftColor = st.color;
+            d.innerHTML = `
+              <div class="theory-badge" style="color:${st.color};">${st.roleLabel}</div>
+              <h4 class="theory-title">${st.title}</h4>
+              <p style="font-size:0.88rem; margin:0 0 6px 0;">${st.finding}</p>
+              <p style="font-size:0.84rem; color:var(--text-muted); margin:0;"><strong>Biologische Brücke:</strong> ${st.bioLink}</p>
+            `;
+            allBox.appendChild(d);
+          });
+        }
+
+        renderAllStudiesInConclusion();
+
+        unlockAllBtn.addEventListener("click", () => {
+          state.allStudiesUnlocked = true;
+          saveState();
+          unlockAllBtn.textContent = "✅ Alle 5 Studien freigeschaltet";
+          renderAllStudiesInConclusion();
+          if (state.subRole === "advisor" && state.vaultUnlocked) {
+            renderAdvisorTheories(role);
+          }
+        });
+      }
+    }
+
+    /* ==================== INIT ==================== */
+    loadState();
+    renderApp();
+  </script>
+</body>
+</html>
